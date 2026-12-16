@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "demo": true,
+  "source": "Plan de démonstration — en attente du plan officiel du domaine",
+  "plans": [
+    {
+      "id": "ski",
+      "titre": "Plan des pistes",
+      "titre_en": "Piste map",
+      "image": "img/demo-ski.jpg",
+      "largeur": 4000,
+      "hauteur": 2500,
+      "ici": { "x": 0.49, "y": 0.78, "libelle": "Vous êtes ici", "libelle_en": "You are here" },
+      "etapes": [
+        { "titre": "Vue d'ensemble", "titre_en": "Overview", "cadre": [0, 0, 1, 1], "duree": 10 },
+        { "titre": "Secteur Centre", "titre_en": "Central area", "cadre": [0.32, 0.16, 0.32, 0.44], "duree": 14 },
+        { "titre": "Secteur Nord", "titre_en": "North area", "cadre": [0.05, 0.22, 0.32, 0.5], "duree": 14 },
+        { "titre": "Secteur Sud", "titre_en": "South area", "cadre": [0.63, 0.22, 0.32, 0.5], "duree": 14 },
+        { "titre": "Le village", "titre_en": "The village", "cadre": [0.35, 0.62, 0.3, 0.33], "duree": 12 }
+      ]
+    },
+    {
+      "id": "pieton",
+      "titre": "Itinéraires piétons et raquettes",
+      "titre_en": "Walking and snowshoe trails",
+      "image": "img/demo-pieton.jpg",
+      "largeur": 4000,
+      "hauteur": 2500,
+      "ici": { "x": 0.49, "y": 0.78, "libelle": "Vous êtes ici", "libelle_en": "You are here" },
+      "etapes": [
+        { "titre": "Vue d'ensemble", "titre_en": "Overview", "cadre": [0, 0, 1, 1], "duree": 10 },
+        { "titre": "Autour du village", "titre_en": "Around the village", "cadre": [0.3, 0.5, 0.4, 0.46], "duree": 14 }
+      ]
+    }
+  ]
+}

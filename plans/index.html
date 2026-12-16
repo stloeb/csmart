@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280, height=720">
+<title>CSMART TV — Plan des pistes · Arc 1950</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg:#070E18; --bar:rgba(7,14,24,.86); --acc:#4AA8E8; --ok:#3CC66B; --txt:#E8EFF7; --txt2:#93A6BE; --txt3:#61748C; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;overflow:hidden;background:#03070D}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--txt);-webkit-font-smoothing:antialiased}
+  #tv{position:absolute;top:0;left:0;width:1280px;height:720px;overflow:hidden;background:var(--bg);
+      -webkit-transform-origin:0 0;transform-origin:0 0}
+
+  /* La carte : l'image et le repère « vous êtes ici » bougent ensemble */
+  #carte{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;opacity:0;
+         transition:opacity .8s ease}
+  #carte.on{opacity:1}
+  #carte img{display:block}
+  #ici{position:absolute;width:0;height:0}
+  #ici .pin{position:absolute;left:-23px;top:-23px;width:46px;height:46px;border-radius:50%;
+            background:var(--ok);border:5px solid #fff;box-shadow:0 0 0 0 rgba(60,198,107,.7);
+            animation:pouls 2s infinite}
+  #ici .lab{position:absolute;left:34px;top:-21px;white-space:nowrap;background:#fff;color:#0B2A18;
+            font-family:'Archivo';font-weight:800;font-size:26px;padding:4px 14px;border-radius:10px}
+  @keyframes pouls{0%{box-shadow:0 0 0 0 rgba(60,198,107,.7)}70%{box-shadow:0 0 0 26px rgba(60,198,107,0)}100%{box-shadow:0 0 0 0 rgba(60,198,107,0)}}
+
+  #bandeau{position:absolute;left:0;right:0;bottom:0;height:92px;background:var(--bar);
+           display:flex;align-items:center;padding:0 28px;border-top:1px solid rgba(255,255,255,.08)}
+  .ecu{width:52px;height:52px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;
+       background:linear-gradient(160deg,#5CBBF5,#2E7FC4);font-family:'Archivo';font-weight:800;font-size:19px;color:#07223A}
+  .tt{margin-left:18px;flex:1;min-width:0}
+  .tt i{display:block;font-style:normal;font-family:'JetBrains Mono';font-size:12px;letter-spacing:.14em;
+        text-transform:uppercase;color:var(--acc)}
+  .tt b{display:block;font-family:'Archivo';font-weight:800;font-size:36px;line-height:1.1;margin-top:4px;
+        white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #points{display:flex;align-items:center}
+  #points span{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.22);margin-left:10px;transition:all .4s}
+  #points span.on{background:var(--acc);width:30px;border-radius:6px}
+  #src{position:absolute;right:20px;top:14px;font-family:'JetBrains Mono';font-size:11px;color:var(--txt2);
+       background:var(--bar);padding:6px 10px;border-radius:8px}
+  #demo{position:absolute;left:20px;top:14px;font-family:'JetBrains Mono';font-size:11px;letter-spacing:.1em;
+        text-transform:uppercase;color:#FFD9D4;background:#4A1B18;border:1px solid #7A2A24;padding:6px 10px;border-radius:8px;display:none}
+  #vide{position:absolute;left:0;right:0;top:300px;text-align:center;font-size:22px;color:var(--txt2);display:none}
+</style>
+</head>
+<body>
+<div id="tv">
+  <div id="carte"><img id="img" alt=""><div id="ici"><div class="pin"></div><div class="lab"></div></div></div>
+  <div id="demo">Plan de démonstration</div>
+  <div id="src"></div>
+  <div id="vide">Plan momentanément indisponible.</div>
+  <div id="bandeau">
+    <div class="ecu">LA</div>
+    <div class="tt"><i id="plan">—</i><b id="etape">—</b></div>
+    <div id="points"></div>
+  </div>
+</div>
+
+<script>
+/* ==================================================================
+   CSMART TV — visite du plan des pistes et du plan piéton
+
+   Un plan entier est illisible à trois mètres : la page le fait visiter,
+   cadre par cadre, avec un zoom lent. Le contenu vient de plans.json :
+   pour chaque plan, l'image, le repère « vous êtes ici » et les étapes,
+   chaque cadre en fractions de l'image [x, y, largeur, hauteur].
+
+   ?plan=ski ou ?plan=pieton pour n'en montrer qu'un ; ?lang=en en anglais.
+   Brancher le plan officiel = remplacer l'image et ajuster les cadres
+   dans plans.json ; la page ne change pas.
+   ================================================================== */
+
+var W = 1280, H = 720, BANDEAU = 92, TRANSITION = 2.6;
+var EN = /[?&]lang=en/.test(location.search);
+var SEUL = (location.search.match(/[?&]plan=([a-z]+)/) || [])[1];
+var DATA = null, etapes = [], n = 0, timer = null;
+
+function $(s){ return document.querySelector(s); }
+function t(o, k){ return (EN && o[k + "_en"]) || o[k]; }
+
+/* transformation qui fait tenir le cadre dans l'écran (au-dessus du bandeau) */
+function viser(plan, cadre, zoom){
+  var x = cadre[0] * plan.largeur, y = cadre[1] * plan.hauteur,
+      w = cadre[2] * plan.largeur, h = cadre[3] * plan.hauteur,
+      hv = H - BANDEAU,
+      s = Math.min(W / w, hv / h) * (zoom || 1),
+      tx = W / 2 - (x + w / 2) * s,
+      ty = hv / 2 - (y + h / 2) * s;
+  return { s: s, css: "translate(" + tx + "px," + ty + "px) scale(" + s + ")" };
+}
+
+function appliquer(v, duree){
+  var c = $("#carte");
+  c.style.transition = "opacity .8s ease, transform " + duree + "s ease-in-out";
+  c.style.transform = v.css;
+  /* le repère garde sa taille à l'écran, quel que soit le zoom */
+  $("#ici").style.transform = "scale(" + (1 / v.s) + ")";
+}
+
+function points(){
+  var h = "";
+  for (var i = 0; i < etapes.length; i++) h += '<span' + (i === n ? ' class="on"' : '') + '></span>';
+  $("#points").innerHTML = h;
+}
+
+function montrer(){
+  var e = etapes[n], plan = e.plan, img = $("#img"), premier = img.getAttribute("data-plan") !== plan.id;
+
+  function lancer(){
+    $("#plan").textContent = t(plan, "titre");
+    $("#etape").textContent = t(e.etape, "titre");
+    points();
+    var depart = viser(plan, e.etape.cadre, 1), fin = viser(plan, e.etape.cadre, 1.07);
+    appliquer(depart, premier ? 0 : TRANSITION);
+    $("#carte").className = "on";
+    /* une fois arrivé, zoom très lent pendant la pause */
+    setTimeout(function(){ appliquer(fin, Math.max(2, e.etape.duree - TRANSITION)); }, (premier ? 0.1 : TRANSITION) * 1000);
+    timer = setTimeout(suivante, e.etape.duree * 1000);
+  }
+
+  if (premier){
+    $("#carte").className = "";
+    setTimeout(function(){
+      img.onload = function(){
+        img.style.width = plan.largeur + "px"; img.style.height = plan.hauteur + "px";
+        var ici = $("#ici");
+        if (plan.ici){
+          ici.style.display = "block";
+          ici.style.left = plan.ici.x * plan.largeur + "px";
+          ici.style.top = plan.ici.y * plan.hauteur + "px";
+          ici.querySelector(".lab").textContent = t(plan.ici, "libelle");
+        } else ici.style.display = "none";
+        img.setAttribute("data-plan", plan.id);
+        lancer();
+      };
+      img.onerror = function(){ $("#vide").style.display = "block"; timer = setTimeout(suivante, 10000); };
+      img.src = plan.image + (DATA.version ? "?v=" + DATA.version : "");
+    }, 800);
+  } else lancer();
+}
+
+function suivante(){ n = (n + 1) % etapes.length; montrer(); }
+
+function demarrer(){
+  etapes = [];
+  for (var i = 0; i < DATA.plans.length; i++){
+    var p = DATA.plans[i];
+    if (SEUL && p.id !== SEUL) continue;
+    for (var j = 0; j < p.etapes.length; j++) etapes.push({ plan: p, etape: p.etapes[j] });
+  }
+  if (!etapes.length){ $("#vide").style.display = "block"; return; }
+  $("#demo").style.display = DATA.demo ? "block" : "none";
+  $("#src").textContent = DATA.source || "";
+  n = 0; montrer();
+}
+
+function charger(){
+  var x = new XMLHttpRequest();
+  x.open("GET", "plans.json?t=" + Date.now(), true);
+  x.onreadystatechange = function(){
+    if (x.readyState !== 4) return;
+    try { DATA = JSON.parse(x.responseText); } catch (e) { DATA = null; }
+    if (DATA) demarrer(); else $("#vide").style.display = "block";
+  };
+  x.send(null);
+}
+
+function ajuster(){
+  var w = window.innerWidth || W, h = window.innerHeight || H, k = Math.min(w / W, h / H), tv = $("#tv");
+  tv.style.transform = "scale(" + k + ")"; tv.style.webkitTransform = "scale(" + k + ")";
+  tv.style.left = Math.round((w - W * k) / 2) + "px"; tv.style.top = Math.round((h - H * k) / 2) + "px";
+}
+
+ajuster(); charger();
+window.addEventListener("resize", ajuster);
+/* rechargement complet toutes les 6 h : prend un nouveau plan sans intervention */
+setTimeout(function(){ location.reload(); }, 6 * 3600 * 1000);
+</script>
+</body>
+</html>
