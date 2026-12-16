@@ -104,6 +104,35 @@
         font-family:'JetBrains Mono';font-size:9px;letter-spacing:.1em;text-transform:uppercase;
         color:var(--txt3);border:1px solid var(--line);border-radius:99px;padding:3px 10px;background:var(--bg2)}
   .demo.hide{display:none}
+
+  /* ---------------- domaine non publié ---------------- */
+  .nodom{flex:1;height:54px;display:flex;align-items:center;padding:0 20px;
+         background:var(--card);border:1px dashed rgba(255,255,255,.14);border-radius:27px;
+         font-size:14px;color:var(--txt2)}
+  .nodom b{color:var(--txt);font-weight:600;margin-right:8px}
+  .nodom span{margin-left:auto;font-family:'JetBrains Mono';font-size:10px;letter-spacing:.1em;
+              text-transform:uppercase;color:var(--txt3)}
+
+  /* ---------------- points de mesure ---------------- */
+  .pts{display:flex;flex-wrap:wrap;width:1232px}
+  .pt{width:400px;margin:0 16px 16px 0;background:var(--card);border:1px solid var(--line);
+      border-radius:14px;overflow:hidden}
+  .pt:nth-child(3n){margin-right:0}
+  .pt .bh b{font-size:17px}
+  .pt .bh .a{font-family:'JetBrains Mono';font-size:11px;color:var(--txt3)}
+  .pg{display:flex;flex-wrap:wrap;padding:6px 8px 10px}
+  .pc2{width:33.33%;padding:8px 7px}
+  .pc2 .k{font-family:'JetBrains Mono';font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:var(--txt3)}
+  .pc2 .v{font-family:'Archivo';font-weight:800;font-size:22px;line-height:1.1;margin-top:4px}
+  .pc2 .v.w{color:var(--kl)} .pc2 .v.o{color:var(--off)}
+  .pc2 .l{font-size:11px;color:var(--txt2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* ---------------- bulletin périmé ou absent ---------------- */
+  #perime{position:absolute;left:0;right:0;top:80px;z-index:8;display:none;
+          padding:9px 24px;background:#4A1B18;border-bottom:1px solid #7A2A24;
+          font-size:14px;color:#FFD9D4;text-align:center}
+  #perime.on{display:block}
+  #perime b{color:#fff}
 </style>
 </head>
 <body>
@@ -119,6 +148,7 @@
   <div id="view"><div id="doc"></div></div>
   <div id="sb"><i id="sbar"></i></div>
   <div class="demo" id="demo">Maquette · flux non connecté</div>
+  <div id="perime"></div>
 </div></div>
 
 <script>
@@ -137,344 +167,15 @@
      e   état : "O" ouvert · "P" pause ou ouverture partielle · "F" fermé
      no  mention courte (pause, partielle, distance…)
 
-   ATTENTION — dans le jeu d'exemple ci-dessous, les difficultés ont été
-   déduites de l'ordre de regroupement de la source. Elles ne sont pas
-   fiables piste par piste et doivent être remplacées par la donnée du
-   flux, qui la porte réellement.
+   Schéma 2 (décembre 2026) : la source peut ne plus publier le domaine.
+   DATA.domaine.publie vaut alors false, il n'y a ni compteurs ni blocs,
+   et l'écran présente les points de mesure (neige, vent, avalanche)
+   avec une mention claire à la place des remontées.
    ================================================================== */
 
-var DATA = {
-  "ecusson": "LA",
-  "station": "LES ARCS",
-  "soustitre": "Arc 1950 · Paradiski · Bulletin du domaine",
-  "maj": "2026-08-20T15:00:00",
-  "source": "Lumiplan",
-  "hero": [
-    {
-      "k": "Temp. sommet",
-      "v": "14°",
-      "l": "GRAND COL",
-      "c": ""
-    },
-    {
-      "k": "Temp. station",
-      "v": "14°",
-      "l": "ARC 2000 · 2000 m",
-      "c": "n"
-    },
-    {
-      "k": "Vent",
-      "v": "4 km/h",
-      "l": "Secteur N",
-      "c": "w"
-    },
-    {
-      "k": "Limite pluie/neige",
-      "v": "3600 m",
-      "l": "Altitude",
-      "c": "n"
-    },
-    {
-      "k": "Neige sur 24 h",
-      "v": "0 cm",
-      "l": "N/D",
-      "c": ""
-    },
-    {
-      "k": "Dernière chute",
-      "v": "+1 cm",
-      "l": "14/04/2026",
-      "c": ""
-    }
-  ],
-  "compteurs": [
-    {
-      "p": "",
-      "ouv": 12,
-      "tot": 12,
-      "l": "Remontées"
-    },
-    {
-      "p": "s",
-      "ouv": 5,
-      "tot": 5,
-      "l": "Pistes"
-    },
-    {
-      "p": "o",
-      "ouv": 5,
-      "tot": 5,
-      "l": "Itinéraires"
-    }
-  ],
-  "altitudes": [
-    {
-      "lieu": "GRAND COL",
-      "alt": 3000,
-      "ciel": "Ciel variable, pluies faibles",
-      "matin": "14",
-      "aprem": "14",
-      "vent": "4",
-      "dir": "N",
-      "neige24": "0",
-      "qualite": "N/D",
-      "limite": "3600",
-      "derniereH": "2",
-      "derniereD": "14/04/2026"
-    },
-    {
-      "lieu": "ARC 2000",
-      "alt": 2000,
-      "ciel": "Ciel variable, pluies faibles",
-      "matin": "14",
-      "aprem": "14",
-      "vent": "4",
-      "dir": "N",
-      "neige24": "0",
-      "qualite": "N/D",
-      "limite": "3600",
-      "derniereH": "1",
-      "derniereD": "14/04/2026"
-    },
-    {
-      "lieu": "ARC 1600",
-      "alt": 1600,
-      "ciel": "Ciel variable, pluies faibles",
-      "matin": "14",
-      "aprem": "14",
-      "vent": "4",
-      "dir": "N",
-      "neige24": "0",
-      "qualite": "N/D",
-      "limite": "3600",
-      "derniereH": "5",
-      "derniereD": "31/03/2026"
-    },
-    {
-      "lieu": "BOURG ST MAURICE",
-      "alt": 800,
-      "ciel": "Ciel variable, pluies faibles",
-      "matin": "17",
-      "aprem": "21",
-      "vent": "4",
-      "dir": "N",
-      "neige24": "0",
-      "qualite": "N/D",
-      "limite": "3600",
-      "derniereH": "5",
-      "derniereD": "14/03/2026"
-    },
-    {
-      "lieu": "ARC 1800",
-      "alt": 1800,
-      "ciel": "Ciel variable, pluies faibles",
-      "matin": "15",
-      "aprem": "17",
-      "vent": "5",
-      "dir": "E",
-      "neige24": "0",
-      "qualite": "N/D",
-      "limite": "3600",
-      "derniereH": "5",
-      "derniereD": "31/03/2026"
-    }
-  ],
-  "previsions": {
-    "jourDate": "20/08/2026",
-    "jourTitre": "Changement de temps durable pluie et orages",
-    "jourTexte": "Le ciel est chaotique et le temps très instable. Les orages oupluies à caractère orageux se font de plus en plus fréquentesavec un pic d'activité dans l'après-midi/soirée.",
-    "demainDate": "21/08/2026",
-    "demainTitre": "Encore très dégradé neige en très haute montagne",
-    "demainTexte": "Une dernière salve pluvio-orageuse (front froid) arrosel'ensemble du département en matinée/mi journée - lescumuls supplémentaires atteignent 10 mm - puis le tempss'assèche en seconde partie d'après-midi pour un retour deséclaircies en soirée."
-  },
-  "blocs": [
-    {
-      "nom": "PEISEY-VALLANDRY",
-      "sections": [
-        {
-          "titre": "Remontées Mécaniques",
-          "ouv": 1,
-          "tot": 1,
-          "items": [
-            {
-              "ty": "TC",
-              "c": "",
-              "nm": "VALLANDRY",
-              "hr": "09:15–16:50",
-              "e": "O"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "nom": "ARC 1600",
-      "sections": [
-        {
-          "titre": "Remontées Mécaniques",
-          "ouv": 2,
-          "tot": 2,
-          "items": [
-            {
-              "ty": "FUNI",
-              "c": "",
-              "nm": "FUNICULAIRE",
-              "hr": "07:15–19:30",
-              "e": "O",
-              "no": "Toutes les 30 min"
-            },
-            {
-              "ty": "TSD",
-              "c": "",
-              "nm": "CACHETTE",
-              "hr": "09:15–16:50",
-              "e": "O"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "nom": "ARC 1800",
-      "sections": [
-        {
-          "titre": "Remontées Mécaniques",
-          "ouv": 4,
-          "tot": 4,
-          "items": [
-            {
-              "ty": "TPH",
-              "c": "",
-              "nm": "DAHU",
-              "hr": "08:30–22:00",
-              "e": "O"
-            },
-            {
-              "ty": "TC",
-              "c": "",
-              "nm": "TRANSARC 1",
-              "hr": "09:15–16:50",
-              "e": "O"
-            },
-            {
-              "ty": "TC",
-              "c": "",
-              "nm": "TRANSARC 2",
-              "hr": "09:15–16:50",
-              "e": "O"
-            },
-            {
-              "ty": "TC",
-              "c": "",
-              "nm": "VILLARDS",
-              "hr": "08:45–17:30",
-              "e": "O"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "nom": "ARC 2000",
-      "sections": [
-        {
-          "titre": "Remontées Mécaniques",
-          "ouv": 5,
-          "tot": 5,
-          "items": [
-            {
-              "ty": "TPH",
-              "c": "",
-              "nm": "AIGUILLE ROUGE",
-              "hr": "09:45–16:20",
-              "e": "O",
-              "no": "Pause/break 12:45-13:15"
-            },
-            {
-              "ty": "TC",
-              "c": "",
-              "nm": "VARET",
-              "hr": "09:30–16:30",
-              "e": "O"
-            },
-            {
-              "ty": "TSDB",
-              "c": "",
-              "nm": "ARCABULLE",
-              "hr": "09:30–16:50",
-              "e": "O"
-            },
-            {
-              "ty": "TSD",
-              "c": "",
-              "nm": "BOIS DE L'OURS",
-              "hr": "09:15–16:50",
-              "e": "O",
-              "no": "Pause/break 12:45-13:15"
-            },
-            {
-              "ty": "TB",
-              "c": "",
-              "nm": "CABRIOLET",
-              "hr": "09:15–17:00",
-              "e": "O",
-              "no": "Pause/Break : 12:45-13:15"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "nom": "ESPACES LUDIQUES",
-      "sections": [
-        {
-          "titre": "Pistes et activités",
-          "ouv": 5,
-          "tot": 5,
-          "items": [
-            {
-              "ty": "",
-              "c": "k",
-              "nm": "GALERIE DES MINERAUX",
-              "hr": "09:25–16:40",
-              "e": "O"
-            },
-            {
-              "ty": "",
-              "c": "k",
-              "nm": "LA TYROLIENNE DE L'AIGUILLE ROUGE",
-              "hr": "09:40–16:30",
-              "e": "O",
-              "no": "Pause/break 12:20-13:30"
-            },
-            {
-              "ty": "",
-              "c": "k",
-              "nm": "GEANTS DE MALGOVERT",
-              "hr": "09:20–16:45",
-              "e": "O"
-            },
-            {
-              "ty": "",
-              "c": "k",
-              "nm": "LES FRESQUES LUMINEUSES DE L'AIGUILLE ROUGE",
-              "hr": "09:40–16:15",
-              "e": "O",
-              "no": "Pause/break : 12:40-13h30"
-            },
-            {
-              "ty": "",
-              "c": "k",
-              "nm": "MUSEUM DES ANIMAUX DE MONTAGNE",
-              "hr": "09:25–16:40",
-              "e": "O"
-            }
-          ]
-        }
-      ]
-    }
-  ]
-};
+/* Rien d'affiché tant que bulletin.json n'est pas lu : un jeu d'exemple
+   aurait exactement l'air d'un vrai bulletin. */
+var DATA = null;
 
 var CONFIG = {
   demo:false,
@@ -482,7 +183,8 @@ var CONFIG = {
   glissement:900,        /* durée du mouvement entre deux écrans */
   recouvrement:70,       /* pixels repris d'un écran à l'autre */
   rafraichir:300000,     /* relecture du JSON, 5 min */
-  alerteFraicheurMin:90
+  alerteFraicheurMin:18*60,   /* heure en orange au-delà de 18 h */
+  perimeMin:30*60             /* bandeau « non actualisé » au-delà de 30 h */
 };
 
 /* couleurs de badge par type de remontée */
@@ -565,7 +267,33 @@ function repartir(blocs){
   return cols;
 }
 
+function valeur(v, unite){ return (v === null || v === undefined || v === "") ? "—" : (v + unite); }
+
+function cartePoint(p){
+  var av = p.avalanche ? (p.avalanche + "/5") : "—";
+  var avc = p.avalanche >= 4 ? " o" : (p.avalanche >= 3 ? " w" : "");
+  var cel = function(k, v, l, c){
+    return '<div class="pc2"><div class="k">' + esc(k) + '</div><div class="v' + (c || "") + '">' +
+           esc(v) + '</div><div class="l">' + esc(l || "\u00a0") + '</div></div>';
+  };
+  return '<div class="pt"><div class="bh"><b>' + esc(p.lieu) + '</b><span class="a">' + p.alt + ' m</span></div>' +
+    '<div class="pg">' +
+      cel("Matin", valeur(p.matin, "°"), p.ciel) +
+      cel("Après-midi", valeur(p.aprem, "°"), "") +
+      cel("Vent", valeur(p.vent, " km/h"), p.dir ? ("Secteur " + p.dir) : "") +
+      cel("Neige au sol", valeur(p.hauteur, " cm"), p.qualite) +
+      cel("Dernière chute", p.chute === null ? "—" : ("+" + p.chute + " cm"), p.chuteDate) +
+      cel("Avalanche", av, p.avalancheLib, avc) +
+    '</div></div>';
+}
+
 function rendreCorps(){
+  if (!DATA.domaine || DATA.domaine.publie === false || !(DATA.blocs || []).length){
+    var h0 = '<div class="pts">', k;
+    for (k = 0; k < (DATA.altitudes || []).length; k++) h0 += cartePoint(DATA.altitudes[k]);
+    $("#doc").innerHTML = h0 + '</div>';
+    return;
+  }
   var cols = repartir(DATA.blocs || []), h = "", i, j;
   for (i = 0; i < cols.length; i++){
     h += '<div class="col">';
@@ -577,6 +305,7 @@ function rendreCorps(){
 
 function rendre(){
   var h, i, c, z;
+  if (!DATA){ fraicheur(); return; }
 
   $("#ecu").innerHTML = esc(DATA.ecusson || "");
   $("#titre").innerHTML = esc(DATA.station || "");
@@ -598,6 +327,10 @@ function rendre(){
     h += '<div class="cb"><span class="cdot"><i class="' + (c.p || "") + '"></i></span>' +
          '<span class="t"><b class="' + z + '">' + c.ouv + '<u>/' + c.tot + '</u></b>' +
          '<i>' + esc(c.l) + '</i></span></div>';
+  }
+  if (!h){
+    h = '<div class="nodom"><b>Remontées et pistes</b> État non publié par ' + esc(DATA.source || "la source") +
+        ' pour le moment<span>Météo, neige et avalanche ci-dessous</span></div>';
   }
   $("#cnt").innerHTML = h;
 
@@ -661,7 +394,12 @@ var MOIS = ["janvier","février","mars","avril","mai","juin","juillet",
             "août","septembre","octobre","novembre","décembre"];
 
 function fraicheur(){
-  var e = $("#maj"), d, min;
+  var e = $("#maj"), b = $("#perime"), d, min;
+  if (!DATA){
+    e.innerHTML = "Bulletin indisponible"; e.className = "bmaj old";
+    b.innerHTML = "<b>Bulletin du domaine momentanément indisponible.</b> Il s'affichera dès sa prochaine lecture.";
+    b.className = "on"; return;
+  }
   if (!DATA.maj){ e.innerHTML = "Mise à jour inconnue"; e.className = "bmaj old"; return; }
   d = new Date(String(DATA.maj).replace(" ", "T"));
   min = Math.round((new Date().getTime() - d.getTime()) / 60000);
@@ -669,6 +407,11 @@ function fraicheur(){
     MOIS[d.getMonth()] + " " + d.getFullYear() + " — " + pad(d.getHours()) + ":" + pad(d.getMinutes()) +
     "</b><br>Source : <b>" + esc(DATA.source) + "</b>";
   e.className = (min > CONFIG.alerteFraicheurMin) ? "bmaj old" : "bmaj";
+  if (min > CONFIG.perimeMin){
+    b.innerHTML = "<b>Bulletin non actualisé depuis le " + d.getDate() + " " + MOIS[d.getMonth()] +
+      ".</b> Les informations ci-dessous peuvent ne plus correspondre à l'état du domaine.";
+    b.className = "on";
+  } else { b.className = ""; }
 }
 
 function ajuster(){

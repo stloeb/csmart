@@ -42,13 +42,15 @@ jobs:
       - name: Installer les dépendances
         run: npm install cheerio --no-save
 
+      # Un bulletin rejeté fait échouer le job (croix rouge, courriel de
+      # GitHub) et l'étape de publication est sautée : bulletin.json garde
+      # la dernière version valide. Jusqu'au 16/12/2026 l'échec était
+      # absorbé (continue-on-error) et l'écran est resté figé sept
+      # semaines sans que rien ne le signale.
       - name: Récupérer le bulletin
-        id: fetch
         run: node scripts/fetch-bulletin.mjs
-        continue-on-error: true   # un échec ne doit pas écraser le fichier valide
 
-      - name: Publier si le bulletin est valide
-        if: steps.fetch.outcome == 'success'
+      - name: Publier le bulletin
         run: |
           git config user.name  "csmart-bot"
           git config user.email "bot@users.noreply.github.com"
@@ -62,8 +64,3 @@ jobs:
           git commit -m "Bulletin du domaine — $(date -u '+%Y-%m-%d %H:%M UTC')"
           git push
           echo "Bulletin publié."
-
-      - name: Signaler l'échec
-        if: steps.fetch.outcome != 'success'
-        run: |
-          echo "::warning::Bulletin non mis à jour. Les écrans conservent la version précédente."
