@@ -1,27 +1,13 @@
 {
-  "semaine": "35",
-  "debut": "2026-08-24",
-  "fin": "2026-08-30",
+  "semaine": null,
+  "debut": null,
+  "fin": null,
   "source": "https://www.arc1950.com/programme-danimations-1458",
-  "maj": "2026-09-16T09:52:17+00:00",
+  "maj": "2026-12-16T08:08:40+00:00",
   "visuels": [
     {
-      "fichier": "img/sem_35_01_1031_fr.jpg"
-    },
-    {
-      "fichier": "img/sem_35_012_1032_fr.jpg"
-    },
-    {
-      "fichier": "img/sem_35_013_1033_fr.jpg"
-    },
-    {
-      "fichier": "img/sem_35_014_1034_fr.jpg"
-    },
-    {
-      "fichier": "img/sem_35_015_1035_fr.jpg"
-    },
-    {
-      "fichier": "img/sem_35_016_1036_fr.jpg"
+      "fichier": "img/hiver-2627-programmes-danim_1064_fr.jpg",
+      "v": "f4391f591c"
     }
   ]
 }
