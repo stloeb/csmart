@@ -35,6 +35,6 @@ jobs:
             echo "Aucun changement : le programme affiche est deja a jour."
             exit 0
           fi
-          SEMAINE=$(python3 -c "import json;print(json.load(open('animations/programme.json')).get('semaine','?'))")
+          SEMAINE=$(python3 -c "import json;print(json.load(open('animations/programme.json')).get('semaine') or 'en cours')")
           git commit -m "Programme d'animations — semaine ${SEMAINE}"
           git push

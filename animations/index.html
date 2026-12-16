@@ -330,7 +330,15 @@
   function construireSemaine(data) {
     var conteneur = $("#jours"), ruban = $("#mob-jours");
     conteneur.innerHTML = ""; ruban.innerHTML = "";
-    if (!data.debut) return;
+    if (!data.debut) {
+      /* Programme d'hiver : pas de numéro de semaine dans la source, les dates
+         sont imprimées sur le visuel. On n'en invente pas. */
+      $("#lib-semaine").textContent = "Programme de la semaine";
+      $("#lib-dates").textContent = "";
+      $("#mob-semaine").textContent = "Programme de la semaine";
+      $("#mob-dates").textContent = "";
+      return;
+    }
 
     var depart = new Date(data.debut + "T00:00:00");
     if (isNaN(depart)) return;

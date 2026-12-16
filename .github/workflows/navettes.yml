@@ -1,0 +1,52 @@
+# CSMART — horaires des navettes Arc 1600 ↔ Arc 1950/2000 et du funiculaire
+#
+# Horaires de saison publiés sur lesarcs.com : ils ne changent pas chaque
+# jour. Le job les relit une fois par semaine (et à la demande) pour repérer
+# une modification ; il ne commite que si le contenu a changé.
+#
+# Un relevé rejeté (page modifiée, période illisible) fait échouer le job :
+# croix rouge et courriel de GitHub, et navettes/horaires.json garde la
+# dernière version valide.
+
+name: Navettes et funiculaire
+
+on:
+  schedule:
+    - cron: "17 4 * * 1"   # le lundi, 04:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: navettes
+  cancel-in-progress: false
+
+jobs:
+  relever:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: Installer les dépendances
+        run: npm install cheerio --no-save
+
+      - name: Relever les horaires
+        run: node navettes/scripts/fetch-navettes.mjs
+
+      - name: Publier si les horaires ont changé
+        run: |
+          git config user.name  "csmart-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add navettes/horaires.json
+          if git diff --cached --quiet -- navettes/horaires.json; then
+            echo "Horaires inchangés, rien à publier."
+            exit 0
+          fi
+          git commit -m "Navettes et funiculaire — horaires relevés le $(date -u '+%Y-%m-%d')"
+          git pull --rebase --quiet   # un autre job a pu publier entre-temps
+          git push
