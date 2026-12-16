@@ -265,7 +265,12 @@ def page_horaires(sens, p, lignes, num, total, langue, releve):
     lc = (x1 - x0) / n
 
     # colonne de l'arrêt Arc 1950 mise en avant
-    i1950 = next((i for i, a in enumerate(arrets) if "1950" in norm(a)), -1)
+    # colonne mise en avant : Arc 1950 sur sa ligne ; sur la ligne Arc 1800,
+    # la gare routière d'Arc 1600, où l'on change de navette
+    if sens.get("ligne", "1950") == "1950":
+        i1950 = next((i for i, a in enumerate(arrets) if "1950" in norm(a)), -1)
+    else:
+        i1950 = next((i for i, a in enumerate(arrets) if "1600" in norm(a) and "gare" in norm(a)), -1)
 
     d.rounded_rectangle([x0, y0, x1, y0 + tete + hl * len(lignes) + 12], radius=18, fill=CARTE)
     if i1950 >= 0:
@@ -347,7 +352,10 @@ def main():
         dossier.mkdir(parents=True)
         series = []
         for sens in data["navettes"]:
-            cle = "montee" if norm(sens["nom"]).split(">")[0].find("1600") >= 0 else "descente"
+            # « Arc 1600 > Arc 1950/2000 » → 1600-1950 ; « Arc 1800 > Arc 1600 » → 1800-1600
+            de, _, vers = sens["nom"].partition(">")
+            num = lambda x: (re.findall(r"\d{4}", x) or ["x"])[0]
+            cle = f"{num(de)}-{num(vers)}"
             for p in sens["periodes"]:
                 pages = decouper(p["departs"])
                 fichiers = []
@@ -356,7 +364,7 @@ def main():
                     page_horaires(sens, p, lignes, k, len(pages), langue, releve).save(
                         dossier / nom, "JPEG", quality=88, optimize=True)
                     fichiers.append(f"{langue}/{nom}")
-                series.append({"sens": cle, "nom": sens["nom"], "du": p["du"], "au": p["au"],
+                series.append({"ligne": sens.get("ligne", "1950"), "sens": cle, "nom": sens["nom"], "du": p["du"], "au": p["au"],
                                "libelle": p["libelle"], "fichiers": fichiers})
         page_funiculaire(data["funiculaire"], langue, releve).save(
             dossier / "funiculaire.jpg", "JPEG", quality=90, optimize=True)

@@ -34,8 +34,16 @@ import * as cheerio from "cheerio";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const SORTIE = join(ICI, "..", "horaires.json");
-const SOURCE_NAVETTES =
-  "https://www.lesarcs.com/fr/guide-pratique-les-arcs/se-deplacer-et-se-stationner/navettes-arc-19502000";
+const BASE = "https://www.lesarcs.com/fr/guide-pratique-les-arcs/se-deplacer-et-se-stationner/";
+/* Une ligne = deux sens, pris sur la page de la station qui la publie.
+   La page « Arc 1600 » publie plusieurs lignes ; on n'y garde que les sens
+   dont le nom désigne la ligne voulue. */
+const LIGNES = [
+  { ligne: "1950", nom: "Arc 1600 ↔ Arc 1950/2000", url: BASE + "navettes-arc-19502000",
+    garde: (sens) => /1950/.test(sens) },
+  { ligne: "1800", nom: "Arc 1600 ↔ Arc 1800", url: BASE + "navettes-arc-1600",
+    garde: (sens) => /1800/.test(sens) && /1600/.test(sens) && !/1950/.test(sens) },
+];
 const SOURCE_FUNI =
   "https://www.lesarcs.com/fr/guide-pratique-les-arcs/le-funiculaire-des-arcs";
 const DELAI_MS = 20000;
@@ -147,6 +155,10 @@ function lireFuniculaire(html) {
 function verifier(d) {
   const e = [];
   if (!d.navettes.length) e.push("aucune ligne de navette");
+  for (const l of d.lignes) {
+    const n = d.navettes.filter((x) => x.ligne === l.ligne).length;
+    if (n !== 2) e.push(`ligne ${l.nom} : ${n} sens trouvés au lieu de 2`);
+  }
   for (const s of d.navettes) {
     for (const p of s.periodes) {
       if (!p.du) e.push(`période illisible : « ${p.libelle} »`);
@@ -162,10 +174,16 @@ function verifier(d) {
 }
 
 async function main() {
-  const [fNav, fFuni] = process.argv.slice(2);
-  let hNav, hFuni;
+  /* mise au point : node fetch-navettes.mjs <page-1950> <page-funiculaire> [<page-1600>] */
+  const [fNav, fFuni, f1600] = process.argv.slice(2);
+  const locaux = { "1950": fNav, "1800": f1600 };
+  const pages = {};
+  let hFuni;
   try {
-    hNav = fNav ? readFileSync(fNav, "utf8") : await telecharger(SOURCE_NAVETTES);
+    for (const l of LIGNES) {
+      if (locaux[l.ligne]) pages[l.ligne] = readFileSync(locaux[l.ligne], "utf8");
+      else if (!fNav) pages[l.ligne] = await telecharger(l.url);
+    }
     hFuni = fFuni ? readFileSync(fFuni, "utf8") : await telecharger(SOURCE_FUNI);
   } catch (err) {
     /* fetch ne dit que « fetch failed » : la vraie raison est dans err.cause */
@@ -177,8 +195,13 @@ async function main() {
 
   const data = {
     schema: SCHEMA,
-    sources: { navettes: SOURCE_NAVETTES, funiculaire: SOURCE_FUNI },
-    navettes: lireNavettes(hNav),
+    sources: {
+      navettes: Object.fromEntries(LIGNES.map((l) => [l.ligne, l.url])),
+      funiculaire: SOURCE_FUNI,
+    },
+    lignes: LIGNES.filter((l) => pages[l.ligne]).map(({ ligne, nom }) => ({ ligne, nom })),
+    navettes: LIGNES.filter((l) => pages[l.ligne]).flatMap((l) =>
+      lireNavettes(pages[l.ligne]).filter((x) => l.garde(x.nom)).map((x) => ({ ligne: l.ligne, ...x }))),
     funiculaire: lireFuniculaire(hFuni),
   };
 

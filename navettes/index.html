@@ -107,7 +107,8 @@ function minutes(h){ if(!h) return null; var p=h.split(":"), m=+p[0]*60+ +p[1]; 
 function iso(d){ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
 
 var param = (location.search.match(/[?&]arret=([^&]+)/)||[])[1];
-var ARRET = norm(decodeURIComponent(param || "1950"));
+var LIGNE = (location.search.match(/[?&]ligne=(\d+)/)||[])[1] || "1950";
+var ARRET = norm(decodeURIComponent(param || (LIGNE === "1800" ? "1800 gare routiere le charvet" : "1950")));
 
 function trouver(arrets, test){ for (var i=0;i<arrets.length;i++) if (test(norm(arrets[i]))) return i; return -1; }
 
@@ -187,6 +188,9 @@ function rendre(){
 
   var desc=null, mont=null, i;
   for (i=0;i<DATA.navettes.length;i++){
+    /* depuis le schéma à plusieurs lignes, l'écran ne prend que la ligne
+       demandée (?ligne=1950 par défaut, ou ?ligne=1800) */
+    if (DATA.navettes[i].ligne && DATA.navettes[i].ligne !== LIGNE) continue;
     var n=norm(DATA.navettes[i].nom), k=n.indexOf(">");
     if (k<0) continue;
     if (n.slice(0,k).indexOf("1600")>=0) mont=DATA.navettes[i]; else desc=DATA.navettes[i];
