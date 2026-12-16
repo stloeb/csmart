@@ -281,10 +281,16 @@ def page_horaires(sens, p, lignes, num, total, langue, releve):
     ft = F("semibold", 21)
     for i, a in enumerate(arrets):
         cx = x0 + lc * i + lc / 2
-        morceaux = couper(d, arret_txt(a, langue), ft, lc - 16)
+        # un nom trop long pour sa colonne passe en corps réduit plutôt que déborder
+        fa = ft
+        for taille in (21, 19, 17, 15):
+            fa = F("semibold", taille)
+            morceaux = couper(d, arret_txt(a, langue), fa, lc - 16)
+            if max(largeur(d, m, fa) for m in morceaux) <= lc - 12:
+                break
         yb = y0 + tete / 2 - (len(morceaux) - 1) * 13
         for k, m in enumerate(morceaux):
-            texte(d, (cx, yb + k * 26), m, ft, ACCENT if i == i1950 else TXT2, "mm")
+            texte(d, (cx, yb + k * 26), m, fa, ACCENT if i == i1950 else TXT2, "mm")
     d.line([x0 + 16, y0 + tete, x1 - 16, y0 + tete], fill=LIGNE, width=2)
 
     fh = F("bold", min(36, hl - 12))
