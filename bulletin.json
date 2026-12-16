@@ -1,559 +1,140 @@
 {
+  "schema": 2,
   "ecusson": "LA",
   "station": "LES ARCS",
   "soustitre": "Arc 1950 · Paradiski · Bulletin du domaine",
-  "maj": "2026-10-27T11:14:00",
+  "maj": "2026-12-16T08:30:00",
+  "collecte": "2026-12-16T07:32:41.514Z",
   "source": "Lumiplan",
   "hero": [
     {
       "k": "Temp. sommet",
-      "v": "15°",
-      "l": "GRAND COL",
+      "v": "8°",
+      "l": "GRAND COL · 3000 m",
       "c": ""
     },
     {
       "k": "Temp. station",
-      "v": "15°",
+      "v": "8°",
       "l": "ARC 2000 · 2000 m",
       "c": "n"
     },
     {
-      "k": "Vent",
-      "v": "7 km/h",
-      "l": "Secteur NE",
-      "c": "w"
-    },
-    {
-      "k": "Limite pluie/neige",
-      "v": "1 m",
-      "l": "Altitude",
+      "k": "Neige au sommet",
+      "v": "230 cm",
+      "l": "FRAICHE",
       "c": "n"
     },
     {
-      "k": "Neige sur 24 h",
-      "v": "0 cm",
-      "l": "N/D",
-      "c": ""
+      "k": "Neige en station",
+      "v": "90 cm",
+      "l": "FRAICHE",
+      "c": "n"
     },
     {
       "k": "Dernière chute",
-      "v": "+ cm",
-      "l": "—",
+      "v": "+3 cm",
+      "l": "14/12/2026 · ARC 2000",
       "c": ""
-    }
-  ],
-  "compteurs": [
+    },
     {
-      "p": "",
-      "ouv": 0,
-      "tot": 52,
-      "l": "Remontées"
+      "k": "Risque avalanche",
+      "v": "3/5",
+      "l": "Marqué",
+      "c": "w"
     }
   ],
+  "compteurs": [],
   "altitudes": [
     {
       "lieu": "GRAND COL",
       "alt": 3000,
       "ciel": "Soleil",
-      "matin": "7",
-      "aprem": "15",
-      "vent": "7",
-      "dir": "NE",
-      "neige24": "0",
-      "qualite": "N/D",
-      "limite": "2",
-      "derniereH": "",
-      "derniereD": ""
+      "matin": 4,
+      "aprem": 8,
+      "vent": 4,
+      "dir": "N",
+      "hauteur": 230,
+      "qualite": "FRAICHE",
+      "neige24": null,
+      "limite": null,
+      "chute": 30,
+      "chuteDate": "11/12/2026",
+      "avalanche": 3,
+      "avalancheLib": "Marqué"
     },
     {
       "lieu": "ARC 2000",
       "alt": 2000,
       "ciel": "Soleil",
-      "matin": "7",
-      "aprem": "15",
-      "vent": "7",
-      "dir": "NE",
-      "neige24": "0",
-      "qualite": "N/D",
-      "limite": "1",
-      "derniereH": "",
-      "derniereD": ""
-    },
-    {
-      "lieu": "ARC 1600",
-      "alt": 1600,
-      "ciel": "Soleil",
-      "matin": "7",
-      "aprem": "15",
-      "vent": "7",
-      "dir": "NE",
-      "neige24": "0",
-      "qualite": "N/D",
-      "limite": "5",
-      "derniereH": "",
-      "derniereD": ""
-    },
-    {
-      "lieu": "BOURG ST MAURICE",
-      "alt": 800,
-      "ciel": "Soleil",
-      "matin": "6",
-      "aprem": "20",
-      "vent": "4",
+      "matin": 4,
+      "aprem": 8,
+      "vent": 4,
       "dir": "N",
-      "neige24": "0",
-      "qualite": "N/D",
-      "limite": "5",
-      "derniereH": "",
-      "derniereD": ""
+      "hauteur": 90,
+      "qualite": "FRAICHE",
+      "neige24": null,
+      "limite": null,
+      "chute": 3,
+      "chuteDate": "14/12/2026",
+      "avalanche": 3,
+      "avalancheLib": "Marqué"
     },
     {
       "lieu": "ARC 1800",
       "alt": 1800,
       "ciel": "Soleil",
-      "matin": "10",
-      "aprem": "13",
-      "vent": "6",
+      "matin": 9,
+      "aprem": 10,
+      "vent": 7,
       "dir": "E",
-      "neige24": "0",
-      "qualite": "N/D",
-      "limite": "5",
-      "derniereH": "",
-      "derniereD": ""
+      "hauteur": 30,
+      "qualite": "FRAICHE",
+      "neige24": null,
+      "limite": null,
+      "chute": 15,
+      "chuteDate": "11/12/2026",
+      "avalanche": 3,
+      "avalancheLib": "Marqué"
+    },
+    {
+      "lieu": "ARC 1600",
+      "alt": 1600,
+      "ciel": "Soleil",
+      "matin": 2,
+      "aprem": 9,
+      "vent": 0,
+      "dir": "",
+      "hauteur": 30,
+      "qualite": "FRAICHE",
+      "neige24": null,
+      "limite": null,
+      "chute": 15,
+      "chuteDate": "11/12/2026",
+      "avalanche": 3,
+      "avalancheLib": "Marqué"
+    },
+    {
+      "lieu": "BOURG ST MAURICE",
+      "alt": 800,
+      "ciel": "Soleil",
+      "matin": 2,
+      "aprem": 9,
+      "vent": 0,
+      "dir": "",
+      "hauteur": 0,
+      "qualite": "",
+      "neige24": null,
+      "limite": null,
+      "chute": 5,
+      "chuteDate": "14/03/2026",
+      "avalanche": null,
+      "avalancheLib": ""
     }
   ],
-  "previsions": {
-    "jourDate": "27/10/2026",
-    "jourTitre": "",
-    "jourTexte": "La journée est ensoleillée. Il faut attendre la fin d'après-midi, pour voir le soleil voilé par des nuages, dans les Bauges ainsi que dans les plaines et basses vallées. Vent faible, variable. Cette nuit: De façon générale, de petites éclaircies se développent. Des brumes ou brouillards légers peuvent se former en fin de nuit, dans les Bauges. Vent variable, faible.",
-    "demainDate": "28/10/2026",
-    "demainTitre": "",
-    "demainTexte": "Les brouillards et les plaques de grisaille, présents çà et là dans les Bauges au lever du jour, se dissipent dans la matinée. La journée est alors assez agréable entre passages nuageux et éclaircies. Pour la nuit : Le ciel est largement étoilé. En seconde partie de nuit, des brumes ou légers brouillards se forment par places, dans la Combe de Savoie ainsi que dans les Bauges. Etablissement, en fin d'après-midi et jusqu'en milieu de nuit, d'un vent de Nord modéré, dans la Cluse de Chambéry et l'avant-Pays ; atténuation ensuite."
+  "domaine": {
+    "publie": false,
+    "motif": "Non publié par la source"
   },
-  "blocs": [
-    {
-      "nom": "ARC 1600",
-      "sections": [
-        {
-          "titre": "Remontées Mécaniques",
-          "ouv": 0,
-          "tot": 10,
-          "items": [
-            {
-              "ty": "FUNI",
-              "c": "",
-              "nm": "FUNICULAIRE",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TSD",
-              "c": "",
-              "nm": "ARPETTE",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TSD",
-              "c": "",
-              "nm": "CACHETTE",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TSD",
-              "c": "",
-              "nm": "MONT BLANC",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TS",
-              "c": "",
-              "nm": "CLOCHERET",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TS",
-              "c": "",
-              "nm": "COMBETTES",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TK",
-              "c": "",
-              "nm": "MILLERETTE",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TK",
-              "c": "",
-              "nm": "SNOWPARK",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TK",
-              "c": "",
-              "nm": "TOMMELET",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TK",
-              "c": "",
-              "nm": "VEZAILLE",
-              "hr": "—",
-              "e": "F"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "nom": "ARC 1800",
-      "sections": [
-        {
-          "titre": "Remontées Mécaniques",
-          "ouv": 0,
-          "tot": 10,
-          "items": [
-            {
-              "ty": "TPH",
-              "c": "",
-              "nm": "DAHU",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TC",
-              "c": "",
-              "nm": "TRANSARC 1",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TC",
-              "c": "",
-              "nm": "TRANSARC 2",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TC",
-              "c": "",
-              "nm": "VILLARDS",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TSD",
-              "c": "",
-              "nm": "CARRELEY",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TSD",
-              "c": "",
-              "nm": "VAGERE",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TS",
-              "c": "",
-              "nm": "CHARMETTOGER",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TS",
-              "c": "",
-              "nm": "JARDIN ALPIN",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TR",
-              "c": "",
-              "nm": "1ere GLISSE 1800",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TLC",
-              "c": "",
-              "nm": "1ers VIRAGES 1800",
-              "hr": "—",
-              "e": "F"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "nom": "ARC 2000",
-      "sections": [
-        {
-          "titre": "Remontées Mécaniques",
-          "ouv": 0,
-          "tot": 18,
-          "items": [
-            {
-              "ty": "TPH",
-              "c": "",
-              "nm": "AIGUILLE ROUGE",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TC",
-              "c": "",
-              "nm": "VARET",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TSDB",
-              "c": "",
-              "nm": "ARCABULLE",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TSDB",
-              "c": "",
-              "nm": "PRE ST ESPRIT",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TSD",
-              "c": "",
-              "nm": "BOIS DE L'OURS",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TSD",
-              "c": "",
-              "nm": "COMBORCIERE",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TSD",
-              "c": "",
-              "nm": "MARMOTTES",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TSD",
-              "c": "",
-              "nm": "PLAGNETTES",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TS",
-              "c": "",
-              "nm": "GRAND COL",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TS",
-              "c": "",
-              "nm": "LANCHETTES",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TS",
-              "c": "",
-              "nm": "ST JACQUES",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TK",
-              "c": "",
-              "nm": "LAC DES COMBES",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TK",
-              "c": "",
-              "nm": "RHODOS",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TR",
-              "c": "",
-              "nm": "ELDORADOR",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TR",
-              "c": "",
-              "nm": "ETERLOU",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TR",
-              "c": "",
-              "nm": "FLAMME OLYMPIQUE",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TLC",
-              "c": "",
-              "nm": "PLAN VERT",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TB",
-              "c": "",
-              "nm": "CABRIOLET",
-              "hr": "—",
-              "e": "F"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "nom": "PEISEY-VALLANDRY",
-      "sections": [
-        {
-          "titre": "Remontées Mécaniques",
-          "ouv": 0,
-          "tot": 10,
-          "items": [
-            {
-              "ty": "TC",
-              "c": "",
-              "nm": "TELEVILLAGE",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TC",
-              "c": "",
-              "nm": "VALLANDRY",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TSD",
-              "c": "",
-              "nm": "DERBY",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TSD",
-              "c": "",
-              "nm": "GRIZZLY",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TSD",
-              "c": "",
-              "nm": "PEISEY",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TS",
-              "c": "",
-              "nm": "2300",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TS",
-              "c": "",
-              "nm": "PARCHEY",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TK",
-              "c": "",
-              "nm": "1ER VIRAGES",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TK",
-              "c": "",
-              "nm": "CABRI",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TR",
-              "c": "",
-              "nm": "1ERE GLISSE",
-              "hr": "—",
-              "e": "F"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "nom": "VILLAROGER",
-      "sections": [
-        {
-          "titre": "Remontées Mécaniques",
-          "ouv": 0,
-          "tot": 4,
-          "items": [
-            {
-              "ty": "TC",
-              "c": "",
-              "nm": "VILLAROGER",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TS",
-              "c": "",
-              "nm": "DROSET",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TK",
-              "c": "",
-              "nm": "RHONAZ",
-              "hr": "—",
-              "e": "F"
-            },
-            {
-              "ty": "TLC",
-              "c": "",
-              "nm": "AZURE",
-              "hr": "—",
-              "e": "F"
-            }
-          ]
-        }
-      ]
-    }
-  ]
+  "blocs": []
 }
