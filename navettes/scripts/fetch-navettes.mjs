@@ -168,7 +168,10 @@ async function main() {
     hNav = fNav ? readFileSync(fNav, "utf8") : await telecharger(SOURCE_NAVETTES);
     hFuni = fFuni ? readFileSync(fFuni, "utf8") : await telecharger(SOURCE_FUNI);
   } catch (err) {
-    console.error("Récupération impossible :", err.message);
+    /* fetch ne dit que « fetch failed » : la vraie raison est dans err.cause */
+    const c = err.cause;
+    console.error("Récupération impossible :", err.message,
+      c ? `— ${c.code || ""} ${c.message || c}` : "");
     process.exit(1);
   }
 
