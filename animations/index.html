@@ -402,13 +402,14 @@
       im.alt = alt;
       im.onload = function () { valides++; fini(); };
       im.onerror = function () { fig.remove(); fini(); };
-      im.src = v.fichier;
+      var src = v.fichier + (v.v ? "?v=" + v.v : "");
+      im.src = src;
       fig.appendChild(im);
       doc.appendChild(fig);
 
       var mi = document.createElement("img");
-      mi.src = v.fichier; mi.alt = alt; mi.loading = i < 2 ? "eager" : "lazy";
-      mi.addEventListener("click", function () { ouvrirZoom(v.fichier, alt); });
+      mi.src = src; mi.alt = alt; mi.loading = i < 2 ? "eager" : "lazy";
+      mi.addEventListener("click", function () { ouvrirZoom(src, alt); });
       $("#mob-pile").appendChild(mi);
     });
 

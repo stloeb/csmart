@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import json
 import pathlib
 import re
@@ -36,12 +37,18 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 IMG_DIR = ROOT / "img"
 JSON_PATH = ROOT / "programme.json"
 
-# Les visuels du programme vivent dans /uploads/photos/contenus/hd/ et sont
-# nommes sem_<semaine>_<index>_<idCMS>_<langue>.jpg  (ex: sem_35_012_1032_fr.jpg)
+# Les visuels du programme vivent dans /uploads/photos/contenus/hd/.
+# Leur nom a change selon la saison :
+#   ete 2026   : sem_<semaine>_<index>_<idCMS>_<langue>.jpg  (sem_35_012_1032_fr.jpg)
+#   hiver 26-27: hiver-2627-programmes-danim_<idCMS>_<langue>.jpg, un seul visuel
+# On prend donc tous les visuels de contenu de la page, en preferant ceux dont
+# le nom designe un programme. Les photos de menu et de bandeau vivent dans
+# d'autres dossiers (/menus/, /sliders/) et ne sont jamais retenues.
 IMG_RE = re.compile(
-    r"""/uploads/photos/contenus/hd/(sem[_-]\d+[^"'\s?>]*?\.(?:jpg|jpeg|png))""",
+    r"""/uploads/photos/contenus/hd/([^"'\s?>/]+?\.(?:jpg|jpeg|png))""",
     re.IGNORECASE,
 )
+PROGRAMME_RE = re.compile(r"sem[_-]\d+|programme|anim", re.IGNORECASE)
 WEEK_RE = re.compile(r"sem[_-](\d+)", re.IGNORECASE)
 
 
@@ -65,7 +72,8 @@ def extract_images(html: str) -> list[str]:
                 SOURCE_URL, f"/uploads/photos/contenus/hd/{filename}"
             )
         )
-    return ordered
+    programmes = [u for u in ordered if PROGRAMME_RE.search(u.rsplit("/", 1)[-1])]
+    return programmes or ordered
 
 
 def week_of(filename: str) -> str | None:
@@ -106,6 +114,9 @@ def main() -> int:
         return 2
 
     filenames = [url.rsplit("/", 1)[-1] for url in images]
+    # Le numero de semaine n'existe que dans les noms d'ete. Sans lui, on
+    # n'invente pas de dates : la page affiche alors « Cette semaine », et
+    # les dates exactes restent celles imprimees sur le visuel.
     week = week_of(filenames[0])
     now = dt.datetime.now(dt.timezone.utc)
     start, end = iso_week_bounds(week, now.year) if week else (None, None)
@@ -116,6 +127,9 @@ def main() -> int:
         "fin": end,
         "source": args.source,
         "maj": now.replace(microsecond=0).isoformat(),
+        # "v" est complete apres telechargement : empreinte du contenu, que la
+        # page ajoute a l'URL pour qu'un visuel de meme nom ne soit pas servi
+        # depuis le cache du televiseur.
         "visuels": [{"fichier": f"img/{name}"} for name in filenames],
     }
 
@@ -132,9 +146,9 @@ def main() -> int:
     downloaded: set[str] = set()
     for url, name in zip(images, filenames):
         target = IMG_DIR / name
-        if target.exists() and target.stat().st_size > 0:
-            downloaded.add(name)
-            continue
+        # Pas de raccourci « deja present » : en hiver 2026-27 le visuel garde
+        # le meme nom d'une semaine a l'autre, seul son contenu change. On
+        # retelecharge donc a chaque fois, et on n'ecrit que si cela differe.
         try:
             # maxwidth=2100 : la version haute definition servie par le CMS,
             # suffisante pour un affichage 1080p plein ecran.
@@ -142,8 +156,14 @@ def main() -> int:
         except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError) as exc:
             print(f"ERREUR : telechargement de {name} impossible ({exc})", file=sys.stderr)
             return 3
-        target.write_bytes(data)
         downloaded.add(name)
+        for v in payload["visuels"]:
+            if v["fichier"] == f"img/{name}":
+                v["v"] = hashlib.sha1(data).hexdigest()[:10]
+        if target.exists() and target.read_bytes() == data:
+            print(f"  inchange : {name}")
+            continue
+        target.write_bytes(data)
         print(f"  telecharge : {name} ({len(data) // 1024} Ko)")
 
     # Purge des semaines passees.
