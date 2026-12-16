@@ -3,8 +3,8 @@
   "ecusson": "LA",
   "station": "LES ARCS",
   "soustitre": "Arc 1950 · Paradiski · Bulletin du domaine",
-  "maj": "2026-12-16T08:30:00",
-  "collecte": "2026-12-16T07:32:41.514Z",
+  "maj": "2026-12-16T16:50:00",
+  "collecte": "2026-12-16T15:50:34.290Z",
   "source": "Lumiplan",
   "hero": [
     {
@@ -39,9 +39,9 @@
     },
     {
       "k": "Risque avalanche",
-      "v": "3/5",
-      "l": "Marqué",
-      "c": "w"
+      "v": "2/5",
+      "l": "Limité",
+      "c": ""
     }
   ],
   "compteurs": [],
@@ -60,8 +60,8 @@
       "limite": null,
       "chute": 30,
       "chuteDate": "11/12/2026",
-      "avalanche": 3,
-      "avalancheLib": "Marqué"
+      "avalanche": 2,
+      "avalancheLib": "Limité"
     },
     {
       "lieu": "ARC 2000",
@@ -77,8 +77,8 @@
       "limite": null,
       "chute": 3,
       "chuteDate": "14/12/2026",
-      "avalanche": 3,
-      "avalancheLib": "Marqué"
+      "avalanche": 2,
+      "avalancheLib": "Limité"
     },
     {
       "lieu": "ARC 1800",
@@ -94,8 +94,8 @@
       "limite": null,
       "chute": 15,
       "chuteDate": "11/12/2026",
-      "avalanche": 3,
-      "avalancheLib": "Marqué"
+      "avalanche": 2,
+      "avalancheLib": "Limité"
     },
     {
       "lieu": "ARC 1600",
@@ -111,8 +111,8 @@
       "limite": null,
       "chute": 15,
       "chuteDate": "11/12/2026",
-      "avalanche": 3,
-      "avalancheLib": "Marqué"
+      "avalanche": 2,
+      "avalancheLib": "Limité"
     },
     {
       "lieu": "BOURG ST MAURICE",
