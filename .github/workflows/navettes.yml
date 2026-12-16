@@ -38,12 +38,21 @@ jobs:
       - name: Relever les horaires
         run: node navettes/scripts/fetch-navettes.mjs
 
+      # Images JPG pour le diaporama MXTV (une série par période et par sens,
+      # en français et en anglais). Rendu déterministe : sans changement
+      # d'horaires, les fichiers sont identiques et rien n'est commité.
+      - name: Produire les images JPG
+        run: |
+          sudo apt-get install -y -qq fonts-inter >/dev/null
+          python3 -m pip install --quiet pillow
+          python3 navettes/scripts/render-jpg.py
+
       - name: Publier si les horaires ont changé
         run: |
           git config user.name  "csmart-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add navettes/horaires.json
-          if git diff --cached --quiet -- navettes/horaires.json; then
+          git add navettes/horaires.json navettes/jpg
+          if git diff --cached --quiet -- navettes; then
             echo "Horaires inchangés, rien à publier."
             exit 0
           fi
