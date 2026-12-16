@@ -10,14 +10,79 @@
       "image": "https://www.arc1950.com/uploads/photos/contenus/hd/plansdespistes_768_fr.jpg",
       "largeur": 3130,
       "hauteur": 2825,
-      "ici": { "x": 0.328, "y": 0.329, "libelle": "Arc 1950", "libelle_en": "Arc 1950" },
+      "ici": {
+        "x": 0.328,
+        "y": 0.329,
+        "libelle": "Arc 1950",
+        "libelle_en": "Arc 1950"
+      },
       "etapes": [
-        { "titre": "Le domaine Les Arcs · Peisey-Vallandry", "titre_en": "Les Arcs · Peisey-Vallandry ski area", "cadre": [0, 0.02, 1, 0.72], "duree": 12 },
-        { "titre": "Arc 1950 · Arc 2000 · Aiguille Rouge", "titre_en": "Arc 1950 · Arc 2000 · Aiguille Rouge", "cadre": [0.13, 0.12, 0.36, 0.33], "duree": 16 },
-        { "titre": "Arc 1600 · Arc 1800", "titre_en": "Arc 1600 · Arc 1800", "cadre": [0.44, 0.36, 0.38, 0.34], "duree": 14 },
-        { "titre": "Peisey-Vallandry", "titre_en": "Peisey-Vallandry", "cadre": [0.66, 0.22, 0.34, 0.33], "duree": 14 },
-        { "titre": "Villaroger", "titre_en": "Villaroger", "cadre": [0.0, 0.34, 0.3, 0.28], "duree": 12 },
-        { "titre": "Légende", "titre_en": "Legend", "cadre": [0, 0.74, 1, 0.26], "duree": 12 }
+        {
+          "titre": "Le domaine Les Arcs · Peisey-Vallandry",
+          "titre_en": "Les Arcs · Peisey-Vallandry ski area",
+          "cadre": [
+            0,
+            0.02,
+            1,
+            0.72
+          ],
+          "duree": 12
+        },
+        {
+          "titre": "Arc 1950 · Arc 2000 · Aiguille Rouge",
+          "titre_en": "Arc 1950 · Arc 2000 · Aiguille Rouge",
+          "cadre": [
+            0.08,
+            0.03,
+            0.42,
+            0.42
+          ],
+          "duree": 16
+        },
+        {
+          "titre": "Arc 1600 · Arc 1800",
+          "titre_en": "Arc 1600 · Arc 1800",
+          "cadre": [
+            0.44,
+            0.36,
+            0.38,
+            0.34
+          ],
+          "duree": 14
+        },
+        {
+          "titre": "Peisey-Vallandry",
+          "titre_en": "Peisey-Vallandry",
+          "cadre": [
+            0.66,
+            0.22,
+            0.34,
+            0.33
+          ],
+          "duree": 14
+        },
+        {
+          "titre": "Villaroger",
+          "titre_en": "Villaroger",
+          "cadre": [
+            0.0,
+            0.34,
+            0.3,
+            0.28
+          ],
+          "duree": 12
+        },
+        {
+          "titre": "Légende",
+          "titre_en": "Legend",
+          "cadre": [
+            0,
+            0.74,
+            1,
+            0.26
+          ],
+          "duree": 12
+        }
       ]
     },
     {
@@ -28,11 +93,61 @@
       "largeur": 3200,
       "hauteur": 2464,
       "etapes": [
-        { "titre": "Le village", "titre_en": "The village", "cadre": [0, 0, 1, 0.7], "duree": 12 },
-        { "titre": "Place du Manoir · Jardin d'enfants ESF", "titre_en": "Place du Manoir · ESF kids' area", "cadre": [0.1, 0.12, 0.45, 0.48], "duree": 14 },
-        { "titre": "Place du Village · Place de la Fortune · Cabriolet", "titre_en": "Village square · Place de la Fortune · Cabriolet lift", "cadre": [0.45, 0.06, 0.47, 0.6], "duree": 14 },
-        { "titre": "Résidences, restaurants, commerces", "titre_en": "Residences, restaurants, shops", "cadre": [0, 0.69, 0.52, 0.31], "duree": 14 },
-        { "titre": "Sport, services, points d'intérêt", "titre_en": "Sport, services, points of interest", "cadre": [0.48, 0.69, 0.52, 0.31], "duree": 14 }
+        {
+          "titre": "Le village",
+          "titre_en": "The village",
+          "cadre": [
+            0,
+            0,
+            1,
+            0.7
+          ],
+          "duree": 12
+        },
+        {
+          "titre": "Place du Manoir · Jardin d'enfants ESF",
+          "titre_en": "Place du Manoir · ESF kids' area",
+          "cadre": [
+            0.1,
+            0.12,
+            0.45,
+            0.48
+          ],
+          "duree": 14
+        },
+        {
+          "titre": "Place du Village · Place de la Fortune · Cabriolet",
+          "titre_en": "Village square · Place de la Fortune · Cabriolet lift",
+          "cadre": [
+            0.45,
+            0.06,
+            0.47,
+            0.6
+          ],
+          "duree": 14
+        },
+        {
+          "titre": "Résidences, restaurants, commerces",
+          "titre_en": "Residences, restaurants, shops",
+          "cadre": [
+            0,
+            0.69,
+            0.52,
+            0.31
+          ],
+          "duree": 14
+        },
+        {
+          "titre": "Sport, services, points d'intérêt",
+          "titre_en": "Sport, services, points of interest",
+          "cadre": [
+            0.48,
+            0.69,
+            0.52,
+            0.31
+          ],
+          "duree": 14
+        }
       ]
     }
   ]
