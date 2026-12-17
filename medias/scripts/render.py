@@ -24,6 +24,8 @@ import json
 import math
 import subprocess
 import sys
+import re
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -175,6 +177,39 @@ def charger(url_ou_chemin):
     return img
 
 
+def resoudre():
+    """arc1950.com renomme ses fichiers d'une saison à l'autre (et parfois en cours
+    de saison). On relit la page de chaque plan et l'on y prend l'image de contenu
+    qui n'est pas une photo ; plans.json est mis à jour si l'adresse a changé, et
+    la page web comme les vidéos suivent."""
+    chemin = RACINE / "plans/plans.json"
+    data = json.loads(chemin.read_text(encoding="utf-8"))
+    change = False
+    for plan in data["plans"]:
+        page = plan.get("page")
+        if not page:
+            continue
+        req = urllib.request.Request(page, headers={"User-Agent": "CSMART-TV/1.0"})
+        html = urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "replace")
+        trouves = []
+        for m in re.findall(r"/uploads/photos/contenus/hd/[^\"'\s?>]+\.(?:jpg|jpeg|png)", html):
+            nom = m.rsplit("/", 1)[-1].lower()
+            if "photo" in nom or "dsc_" in nom:        # photos d'ambiance, pas le plan
+                continue
+            if m not in trouves:
+                trouves.append(m)
+        if not trouves:
+            sys.exit(f"Aucune image de plan trouvée sur {page}")
+        url = urllib.parse.urljoin(page, trouves[0])
+        if url != plan["image"]:
+            print(f"{plan['id']} : {plan['image']} -> {url}")
+            plan["image"] = url
+            change = True
+    if change:
+        chemin.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print("plans.json " + ("mis à jour" if change else "inchangé"))
+
+
 def plans(locaux):
     data = json.loads((RACINE / "plans/plans.json").read_text(encoding="utf-8"))
     for plan in data["plans"]:
@@ -231,10 +266,12 @@ def animations():
 
 if __name__ == "__main__":
     a = argparse.ArgumentParser()
-    a.add_argument("quoi", choices=["plans", "animations"])
+    a.add_argument("quoi", choices=["resoudre", "plans", "animations"])
     a.add_argument("--image", action="append", default=[], help="id=chemin, pour les plans")
     o = a.parse_args()
-    if o.quoi == "plans":
+    if o.quoi == "resoudre":
+        resoudre()
+    elif o.quoi == "plans":
         plans(dict(x.split("=", 1) for x in o.image))
     else:
         animations()

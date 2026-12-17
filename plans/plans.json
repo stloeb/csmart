@@ -83,13 +83,14 @@
           ],
           "duree": 12
         }
-      ]
+      ],
+      "page": "https://www.arc1950.com/plan-des-pistes-du-domaine-paradiski-arc-1950-1424"
     },
     {
       "id": "pieton",
       "titre": "Plan du village d'Arc 1950",
       "titre_en": "Arc 1950 village map",
-      "image": "https://www.arc1950.com/uploads/photos/contenus/hd/h_26_27_plan_classique_1050_fr.jpg",
+      "image": "https://www.arc1950.com/uploads/photos/contenus/hd/classique_1065_fr.jpg",
       "largeur": 3200,
       "hauteur": 2464,
       "etapes": [
@@ -148,7 +149,8 @@
           ],
           "duree": 14
         }
-      ]
+      ],
+      "page": "https://www.arc1950.com/plan-du-village-arc-1950-1421"
     }
   ]
 }
