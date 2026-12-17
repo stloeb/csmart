@@ -1,0 +1,82 @@
+# CSMART TV — vidéos et images pour les sous-menus MXTV
+#
+# Les sous-menus de MXTV n'acceptent pas de WebApp : on leur sert des
+# fichiers à adresse fixe (Vidéo URL, Diaporama).
+#   medias/plans-ski.mp4, medias/plans-pieton.mp4, medias/animations.mp4
+#   medias/jpg/plans-ski-<n>.jpg, medias/jpg/plans-pieton-<n>.jpg
+#
+# Déclenché après chaque relevé du programme d'animations, chaque lundi pour
+# les plans (un plan renommé ou mis à jour sur arc1950.com), et à la demande.
+# Rien n'est recalculé ni commité si les entrées n'ont pas changé : une
+# empreinte des sources est gardée dans medias/entrees.txt.
+
+name: Médias TV (vidéos et diaporamas)
+
+on:
+  workflow_run:
+    workflows: ["Programme d'animations Arc 1950"]
+    types: [completed]
+  schedule:
+    - cron: "41 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: medias
+  cancel-in-progress: false
+
+jobs:
+  rendre:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Outils
+        run: |
+          sudo apt-get install -y -qq fonts-inter ffmpeg >/dev/null
+          python3 -m pip install --quiet opencv-python-headless pillow numpy
+
+      - name: Empreinte des sources
+        id: emp
+        run: |
+          python3 - <<'EOF' > /tmp/entrees.txt
+          import hashlib, json, urllib.request, pathlib
+          h = lambda b: hashlib.sha256(b).hexdigest()[:16]
+          print("script", h(pathlib.Path("medias/scripts/render.py").read_bytes()))
+          print("plans.json", h(pathlib.Path("plans/plans.json").read_bytes()))
+          for p in json.load(open("plans/plans.json"))["plans"]:
+              req = urllib.request.Request(p["image"], headers={"User-Agent": "CSMART-TV/1.0"})
+              print(p["id"], h(urllib.request.urlopen(req, timeout=60).read()))
+          prog = json.load(open("animations/programme.json"))
+          for v in prog.get("visuels", []):
+              print("animations", h(pathlib.Path("animations", v["fichier"]).read_bytes()))
+          EOF
+          cat /tmp/entrees.txt
+          touch medias/entrees.txt
+          grep -v '^animations' /tmp/entrees.txt > /tmp/n_plans; grep -v '^animations' medias/entrees.txt > /tmp/a_plans || true
+          grep -E '^(script|animations)' /tmp/entrees.txt > /tmp/n_anim; grep -E '^(script|animations)' medias/entrees.txt > /tmp/a_anim || true
+          cmp -s /tmp/n_plans /tmp/a_plans && echo "plans=0" >> $GITHUB_OUTPUT || echo "plans=1" >> $GITHUB_OUTPUT
+          cmp -s /tmp/n_anim /tmp/a_anim && echo "anim=0" >> $GITHUB_OUTPUT || echo "anim=1" >> $GITHUB_OUTPUT
+
+      - name: Plans
+        if: steps.emp.outputs.plans == '1'
+        run: python3 medias/scripts/render.py plans
+
+      - name: Animations
+        if: steps.emp.outputs.anim == '1'
+        run: python3 medias/scripts/render.py animations
+
+      - name: Publier
+        if: steps.emp.outputs.plans == '1' || steps.emp.outputs.anim == '1'
+        run: |
+          cp /tmp/entrees.txt medias/entrees.txt
+          git config user.name  "csmart-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add medias
+          git commit -m "Médias TV — $( [ '${{ steps.emp.outputs.plans }}' = 1 ] && echo 'plans ' )$( [ '${{ steps.emp.outputs.anim }}' = 1 ] && echo 'animations' )"
+          git pull --rebase --quiet
+          git push
