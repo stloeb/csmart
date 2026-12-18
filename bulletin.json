@@ -3,32 +3,32 @@
   "ecusson": "LA",
   "station": "LES ARCS",
   "soustitre": "Arc 1950 · Paradiski · Bulletin du domaine",
-  "maj": "2026-12-17T22:25:00",
-  "collecte": "2026-12-17T21:26:30.376Z",
+  "maj": "2026-12-18T11:56:00",
+  "collecte": "2026-12-18T10:57:42.908Z",
   "source": "Lumiplan",
   "hero": [
     {
       "k": "Temp. sommet",
-      "v": "3°",
+      "v": "-3°",
       "l": "GRAND COL · 3000 m",
       "c": ""
     },
     {
       "k": "Temp. station",
-      "v": "3°",
+      "v": "2°",
       "l": "ARC 2000 · 2000 m",
       "c": "n"
     },
     {
       "k": "Neige au sommet",
       "v": "230 cm",
-      "l": "FRAICHE",
+      "l": "DOUCE",
       "c": "n"
     },
     {
       "k": "Neige en station",
-      "v": "90 cm",
-      "l": "FRAICHE",
+      "v": "82 cm",
+      "l": "DOUCE",
       "c": "n"
     },
     {
@@ -47,7 +47,7 @@
   "compteurs": [
     {
       "p": "",
-      "ouv": 133,
+      "ouv": 135,
       "tot": 168,
       "l": "Remontées"
     },
@@ -92,13 +92,13 @@
     {
       "lieu": "GRAND COL",
       "alt": 3000,
-      "ciel": "Soleil voilé",
-      "matin": 1,
-      "aprem": 3,
-      "vent": 11,
+      "ciel": "Belles éclaircies, passages nuageux",
+      "matin": -8,
+      "aprem": -3,
+      "vent": 18,
       "dir": "E",
       "hauteur": 230,
-      "qualite": "FRAICHE",
+      "qualite": "DOUCE",
       "neige24": null,
       "limite": null,
       "chute": 30,
@@ -109,13 +109,13 @@
     {
       "lieu": "ARC 2000",
       "alt": 2000,
-      "ciel": "Soleil voilé",
-      "matin": 1,
-      "aprem": 3,
-      "vent": 11,
+      "ciel": "Belles éclaircies, passages nuageux",
+      "matin": -2,
+      "aprem": 2,
+      "vent": 18,
       "dir": "E",
-      "hauteur": 90,
-      "qualite": "FRAICHE",
+      "hauteur": 82,
+      "qualite": "DOUCE",
       "neige24": null,
       "limite": null,
       "chute": 3,
@@ -126,13 +126,13 @@
     {
       "lieu": "ARC 1800",
       "alt": 1800,
-      "ciel": "Soleil voilé",
-      "matin": 7,
-      "aprem": 2,
-      "vent": 17,
+      "ciel": "Belles éclaircies, passages nuageux",
+      "matin": -1,
+      "aprem": 4,
+      "vent": 12,
       "dir": "NE",
       "hauteur": 30,
-      "qualite": "FRAICHE",
+      "qualite": "DURE",
       "neige24": null,
       "limite": null,
       "chute": 15,
@@ -143,13 +143,13 @@
     {
       "lieu": "ARC 1600",
       "alt": 1600,
-      "ciel": "Soleil voilé",
-      "matin": 1,
-      "aprem": 6,
-      "vent": 11,
-      "dir": "NE",
-      "hauteur": 30,
-      "qualite": "FRAICHE",
+      "ciel": "Belles éclaircies, passages nuageux",
+      "matin": 0,
+      "aprem": 5,
+      "vent": 14,
+      "dir": "E",
+      "hauteur": 25,
+      "qualite": "DURE",
       "neige24": null,
       "limite": null,
       "chute": 15,
@@ -160,11 +160,11 @@
     {
       "lieu": "BOURG ST MAURICE",
       "alt": 800,
-      "ciel": "Soleil voilé",
-      "matin": 1,
-      "aprem": 6,
-      "vent": 11,
-      "dir": "NE",
+      "ciel": "Couvert",
+      "matin": 8,
+      "aprem": 8,
+      "vent": 14,
+      "dir": "E",
       "hauteur": 0,
       "qualite": "",
       "neige24": null,
@@ -192,7 +192,7 @@
               "ty": "FUNI",
               "c": "",
               "nm": "FUNICULAIRE",
-              "hr": "07:30–21:00",
+              "hr": "07:30–23:15",
               "e": "O"
             },
             {
@@ -444,7 +444,7 @@
               "ty": "TC",
               "c": "",
               "nm": "VILLARDS",
-              "hr": "09:00–20:30",
+              "hr": "09:00–19:30",
               "e": "O",
               "no": "Ski de nuit sur la piste des Minis"
             },
@@ -511,7 +511,7 @@
               "ty": "",
               "c": "v",
               "nm": "Piste des Minis",
-              "hr": "09:00–21:00",
+              "hr": "09:00–20:00",
               "e": "O"
             },
             {
@@ -1087,7 +1087,7 @@
       "sections": [
         {
           "titre": "Pistes et activités",
-          "ouv": 13,
+          "ouv": 12,
           "tot": 17,
           "items": [
             {
@@ -1129,8 +1129,8 @@
               "ty": "",
               "c": "",
               "nm": "LUGE 1800",
-              "hr": "13:30–21:00",
-              "e": "O"
+              "hr": "13:30–20:00",
+              "e": "P"
             },
             {
               "ty": "",
@@ -1643,7 +1643,7 @@
               "c": "b",
               "nm": "PARCHEY",
               "hr": "08:50–17:00",
-              "e": "F",
+              "e": "O",
               "no": "Partiellement ouverte"
             },
             {
@@ -1841,7 +1841,8 @@
               "c": "n",
               "nm": "SOLLIET",
               "hr": "09:00–16:35",
-              "e": "F"
+              "e": "O",
+              "no": "Partiellement ouverte"
             }
           ]
         }
