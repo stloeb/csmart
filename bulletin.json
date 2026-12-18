@@ -3,8 +3,8 @@
   "ecusson": "LA",
   "station": "LES ARCS",
   "soustitre": "Arc 1950 · Paradiski · Bulletin du domaine",
-  "maj": "2026-12-18T17:38:00",
-  "collecte": "2026-12-18T16:40:55.335Z",
+  "maj": "2026-12-18T21:56:00",
+  "collecte": "2026-12-18T20:57:08.149Z",
   "source": "Lumiplan",
   "hero": [
     {
@@ -95,8 +95,8 @@
       "ciel": "Belles éclaircies, passages nuageux",
       "matin": -8,
       "aprem": -3,
-      "vent": 18,
-      "dir": "E",
+      "vent": 4,
+      "dir": "N",
       "hauteur": 230,
       "qualite": "DOUCE",
       "neige24": null,
@@ -112,8 +112,8 @@
       "ciel": "Belles éclaircies, passages nuageux",
       "matin": -2,
       "aprem": 2,
-      "vent": 18,
-      "dir": "E",
+      "vent": 4,
+      "dir": "N",
       "hauteur": 82,
       "qualite": "DOUCE",
       "neige24": null,
@@ -129,7 +129,7 @@
       "ciel": "Belles éclaircies, passages nuageux",
       "matin": -1,
       "aprem": 4,
-      "vent": 12,
+      "vent": 7,
       "dir": "NE",
       "hauteur": 30,
       "qualite": "DURE",
@@ -146,8 +146,8 @@
       "ciel": "Belles éclaircies, passages nuageux",
       "matin": 0,
       "aprem": 5,
-      "vent": 14,
-      "dir": "E",
+      "vent": 0,
+      "dir": "",
       "hauteur": 25,
       "qualite": "DURE",
       "neige24": null,
@@ -162,9 +162,9 @@
       "alt": 800,
       "ciel": "Couvert",
       "matin": 8,
-      "aprem": 8,
-      "vent": 14,
-      "dir": "E",
+      "aprem": 5,
+      "vent": 0,
+      "dir": "",
       "hauteur": 0,
       "qualite": "",
       "neige24": null,
@@ -417,7 +417,7 @@
       "sections": [
         {
           "titre": "Remontées Mécaniques",
-          "ouv": 3,
+          "ouv": 1,
           "tot": 10,
           "items": [
             {
@@ -446,7 +446,7 @@
               "c": "",
               "nm": "VILLARDS",
               "hr": "09:00–19:30",
-              "e": "O",
+              "e": "P",
               "no": "Ski de nuit sur la piste des Minis"
             },
             {
@@ -492,7 +492,7 @@
               "c": "",
               "nm": "1ers VIRAGES 1800",
               "hr": "09:00–19:30",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
@@ -513,7 +513,7 @@
               "c": "v",
               "nm": "Piste des Minis",
               "hr": "09:00–20:00",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
@@ -1088,7 +1088,7 @@
       "sections": [
         {
           "titre": "Pistes et activités",
-          "ouv": 3,
+          "ouv": 2,
           "tot": 17,
           "items": [
             {
@@ -1131,7 +1131,7 @@
               "c": "",
               "nm": "LUGE 1800",
               "hr": "13:30–20:00",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
@@ -1501,7 +1501,7 @@
       "sections": [
         {
           "titre": "Remontées Mécaniques",
-          "ouv": 1,
+          "ouv": 0,
           "tot": 10,
           "items": [
             {
@@ -1509,7 +1509,7 @@
               "c": "",
               "nm": "TELEVILLAGE",
               "hr": "08:30–19:30",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "TC",
