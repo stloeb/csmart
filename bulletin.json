@@ -3,8 +3,8 @@
   "ecusson": "LA",
   "station": "LES ARCS",
   "soustitre": "Arc 1950 · Paradiski · Bulletin du domaine",
-  "maj": "2026-12-18T21:56:00",
-  "collecte": "2026-12-18T20:57:08.149Z",
+  "maj": "2026-12-19T20:35:00",
+  "collecte": "2026-12-19T19:35:27.870Z",
   "source": "Lumiplan",
   "hero": [
     {
@@ -15,26 +15,26 @@
     },
     {
       "k": "Temp. station",
-      "v": "2°",
+      "v": "3°",
       "l": "ARC 2000 · 2000 m",
       "c": "n"
     },
     {
       "k": "Neige au sommet",
-      "v": "230 cm",
+      "v": "—",
       "l": "DOUCE",
       "c": "n"
     },
     {
       "k": "Neige en station",
-      "v": "82 cm",
+      "v": "80 cm",
       "l": "DOUCE",
       "c": "n"
     },
     {
       "k": "Dernière chute",
-      "v": "+3 cm",
-      "l": "14/12/2026 · ARC 2000",
+      "v": "+10 cm",
+      "l": "19/12/2026 · GRAND COL",
       "c": ""
     },
     {
@@ -47,7 +47,7 @@
   "compteurs": [
     {
       "p": "",
-      "ouv": 141,
+      "ouv": 146,
       "tot": 168,
       "l": "Remontées"
     },
@@ -71,7 +71,7 @@
     },
     {
       "p": "r",
-      "ouv": 1,
+      "ouv": 2,
       "tot": 6,
       "l": "Rouges"
     },
@@ -83,7 +83,7 @@
     },
     {
       "p": "o",
-      "ouv": 39,
+      "ouv": 38,
       "tot": 45,
       "l": "Itinéraires"
     }
@@ -92,29 +92,29 @@
     {
       "lieu": "GRAND COL",
       "alt": 3000,
-      "ciel": "Belles éclaircies, passages nuageux",
+      "ciel": "Couvert, faibles chutes de neige",
       "matin": -8,
       "aprem": -3,
-      "vent": 4,
-      "dir": "N",
-      "hauteur": 230,
+      "vent": 7,
+      "dir": "E",
+      "hauteur": null,
       "qualite": "DOUCE",
-      "neige24": null,
-      "limite": null,
-      "chute": 30,
-      "chuteDate": "11/12/2026",
+      "neige24": 230,
+      "limite": 1150,
+      "chute": 10,
+      "chuteDate": "19/12/2026",
       "avalanche": 2,
       "avalancheLib": "Limité"
     },
     {
       "lieu": "ARC 2000",
       "alt": 2000,
-      "ciel": "Belles éclaircies, passages nuageux",
-      "matin": -2,
-      "aprem": 2,
-      "vent": 4,
-      "dir": "N",
-      "hauteur": 82,
+      "ciel": "Couvert, faibles chutes de neige",
+      "matin": -3,
+      "aprem": 3,
+      "vent": 0,
+      "dir": "",
+      "hauteur": 80,
       "qualite": "DOUCE",
       "neige24": null,
       "limite": null,
@@ -126,10 +126,10 @@
     {
       "lieu": "ARC 1800",
       "alt": 1800,
-      "ciel": "Belles éclaircies, passages nuageux",
-      "matin": -1,
+      "ciel": "Couvert, faibles chutes de neige",
+      "matin": -2,
       "aprem": 4,
-      "vent": 7,
+      "vent": 2,
       "dir": "NE",
       "hauteur": 30,
       "qualite": "DURE",
@@ -143,11 +143,11 @@
     {
       "lieu": "ARC 1600",
       "alt": 1600,
-      "ciel": "Belles éclaircies, passages nuageux",
-      "matin": 0,
-      "aprem": 5,
-      "vent": 0,
-      "dir": "",
+      "ciel": "Couvert, faibles chutes de neige",
+      "matin": -2,
+      "aprem": 4,
+      "vent": 4,
+      "dir": "N",
       "hauteur": 25,
       "qualite": "DURE",
       "neige24": null,
@@ -160,11 +160,11 @@
     {
       "lieu": "BOURG ST MAURICE",
       "alt": 800,
-      "ciel": "Couvert",
-      "matin": 8,
+      "ciel": "Ciel variable, pluies faibles",
+      "matin": 2,
       "aprem": 5,
-      "vent": 0,
-      "dir": "",
+      "vent": 4,
+      "dir": "N",
       "hauteur": 0,
       "qualite": "",
       "neige24": null,
@@ -185,14 +185,14 @@
       "sections": [
         {
           "titre": "Remontées Mécaniques",
-          "ouv": 1,
+          "ouv": 2,
           "tot": 10,
           "items": [
             {
               "ty": "FUNI",
               "c": "",
               "nm": "FUNICULAIRE",
-              "hr": "07:30–23:15",
+              "hr": "07:30–23:00",
               "e": "O"
             },
             {
@@ -222,7 +222,7 @@
               "nm": "CLOCHERET",
               "hr": "09:15–16:10",
               "e": "P",
-              "no": "Pas d'accès à Arc 2000"
+              "no": "Pas d'accès / No access to Arc 2000"
             },
             {
               "ty": "TS",
@@ -250,14 +250,15 @@
               "c": "",
               "nm": "TOMMELET",
               "hr": "09:00–16:20",
-              "e": "F"
+              "e": "P",
+              "no": "Fermeture de 12h25 à 13h30"
             },
             {
               "ty": "TK",
               "c": "",
               "nm": "VEZAILLE",
-              "hr": "09:15–16:20",
-              "e": "F"
+              "hr": "07:00–16:20",
+              "e": "O"
             },
             {
               "ty": "",
@@ -349,7 +350,7 @@
               "c": "b",
               "nm": "TRAVERSEE 1",
               "hr": "09:00–17:00",
-              "e": "P",
+              "e": "F",
               "no": "Manque de neige"
             },
             {
@@ -406,7 +407,8 @@
               "c": "n",
               "nm": "ROUELLES",
               "hr": "09:00–17:00",
-              "e": "F"
+              "e": "P",
+              "no": "Partiellement ouverte"
             }
           ]
         }
@@ -711,7 +713,7 @@
               "nm": "COMBORCIERE",
               "hr": "09:00–16:25",
               "e": "P",
-              "no": "Accès à Arc 1600 seulement"
+              "no": "Accès Arc 1600 seulement"
             },
             {
               "ty": "TSD",
@@ -739,7 +741,8 @@
               "c": "",
               "nm": "LANCHETTES",
               "hr": "09:05–16:15",
-              "e": "P"
+              "e": "P",
+              "no": "Accès / Access to Villaroger"
             },
             {
               "ty": "TS",
@@ -1028,7 +1031,7 @@
               "c": "n",
               "nm": "COMBORCIERE",
               "hr": "09:00–16:55",
-              "e": "F"
+              "e": "P"
             },
             {
               "ty": "",
@@ -1124,7 +1127,7 @@
               "c": "r",
               "nm": "BOARDER 2000 ROUGE",
               "hr": "10:30–16:30",
-              "e": "F"
+              "e": "P"
             },
             {
               "ty": "",
@@ -1346,8 +1349,7 @@
               "c": "",
               "nm": "LA PIERRE BLANCHE 2",
               "hr": "09:00–15:45",
-              "e": "P",
-              "no": "Non balisé mais praticable"
+              "e": "F"
             },
             {
               "ty": "",
@@ -1572,8 +1574,7 @@
               "c": "",
               "nm": "1ERE GLISSE",
               "hr": "09:05–16:20",
-              "e": "P",
-              "no": "Incident technique"
+              "e": "P"
             },
             {
               "ty": "",
@@ -1752,7 +1753,8 @@
               "c": "n",
               "nm": "ECUREUILS",
               "hr": "09:00–17:00",
-              "e": "F"
+              "e": "P",
+              "no": "Partiellement ouverte"
             }
           ]
         }
@@ -1763,7 +1765,7 @@
       "sections": [
         {
           "titre": "Remontées Mécaniques",
-          "ouv": 0,
+          "ouv": 1,
           "tot": 4,
           "items": [
             {
@@ -1785,7 +1787,8 @@
               "c": "",
               "nm": "RHONAZ",
               "hr": "—",
-              "e": "F"
+              "e": "O",
+              "no": "Pause/Break : 12:30-13:30"
             },
             {
               "ty": "TLC",
