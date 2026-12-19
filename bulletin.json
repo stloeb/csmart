@@ -3,8 +3,8 @@
   "ecusson": "LA",
   "station": "LES ARCS",
   "soustitre": "Arc 1950 · Paradiski · Bulletin du domaine",
-  "maj": "2026-12-19T20:35:00",
-  "collecte": "2026-12-19T19:35:27.870Z",
+  "maj": "2026-12-19T23:50:00",
+  "collecte": "2026-12-19T22:50:30.233Z",
   "source": "Lumiplan",
   "hero": [
     {
@@ -185,7 +185,7 @@
       "sections": [
         {
           "titre": "Remontées Mécaniques",
-          "ouv": 2,
+          "ouv": 1,
           "tot": 10,
           "items": [
             {
@@ -193,7 +193,7 @@
               "c": "",
               "nm": "FUNICULAIRE",
               "hr": "07:30–23:00",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "TSD",
@@ -419,7 +419,7 @@
       "sections": [
         {
           "titre": "Remontées Mécaniques",
-          "ouv": 1,
+          "ouv": 0,
           "tot": 10,
           "items": [
             {
@@ -427,7 +427,7 @@
               "c": "",
               "nm": "DAHU",
               "hr": "08:30–23:00",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "TC",
@@ -667,7 +667,7 @@
       "sections": [
         {
           "titre": "Remontées Mécaniques",
-          "ouv": 1,
+          "ouv": 0,
           "tot": 18,
           "items": [
             {
@@ -798,7 +798,7 @@
               "c": "",
               "nm": "CABRIOLET",
               "hr": "08:30–23:30",
-              "e": "O",
+              "e": "P",
               "no": "Fermeture de 21h00 à 21h30."
             },
             {
