@@ -3,8 +3,8 @@
   "ecusson": "LA",
   "station": "LES ARCS",
   "soustitre": "Arc 1950 · Paradiski · Bulletin du domaine",
-  "maj": "2026-12-19T23:50:00",
-  "collecte": "2026-12-19T22:50:30.233Z",
+  "maj": "2026-12-20T16:57:00",
+  "collecte": "2026-12-20T15:58:06.600Z",
   "source": "Lumiplan",
   "hero": [
     {
@@ -15,57 +15,57 @@
     },
     {
       "k": "Temp. station",
-      "v": "3°",
+      "v": "-1°",
       "l": "ARC 2000 · 2000 m",
       "c": "n"
     },
     {
-      "k": "Neige au sommet",
-      "v": "—",
-      "l": "DOUCE",
-      "c": "n"
+      "k": "Vent",
+      "v": "7 km/h",
+      "l": "Secteur N",
+      "c": "w"
     },
     {
-      "k": "Neige en station",
-      "v": "80 cm",
+      "k": "Neige sur 24 h",
+      "v": "112 cm",
       "l": "DOUCE",
-      "c": "n"
+      "c": ""
     },
     {
       "k": "Dernière chute",
-      "v": "+10 cm",
-      "l": "19/12/2026 · GRAND COL",
+      "v": "+50 cm",
+      "l": "20/12/2026 · GRAND COL",
       "c": ""
     },
     {
       "k": "Risque avalanche",
-      "v": "2/5",
-      "l": "Limité",
-      "c": ""
+      "v": "3/5",
+      "l": "Marqué",
+      "c": "w"
     }
   ],
   "compteurs": [
     {
       "p": "",
-      "ouv": 146,
+      "ouv": 145,
       "tot": 168,
       "l": "Remontées"
     },
     {
       "p": "s",
-      "ouv": 41,
+      "ouv": 40,
       "tot": 65,
       "l": "Pistes"
     },
     {
       "p": "v",
-      "ouv": 0,
+      "ouv": 1,
       "tot": 3,
       "l": "Vertes"
     },
     {
       "p": "b",
-      "ouv": 1,
+      "ouv": 2,
       "tot": 7,
       "l": "Bleues"
     },
@@ -83,7 +83,7 @@
     },
     {
       "p": "o",
-      "ouv": 38,
+      "ouv": 35,
       "tot": 45,
       "l": "Itinéraires"
     }
@@ -92,83 +92,83 @@
     {
       "lieu": "GRAND COL",
       "alt": 3000,
-      "ciel": "Couvert, faibles chutes de neige",
-      "matin": -8,
+      "ciel": "Couvert, chutes de neige modérées ou fortes",
+      "matin": -9,
       "aprem": -3,
       "vent": 7,
-      "dir": "E",
+      "dir": "N",
       "hauteur": null,
       "qualite": "DOUCE",
-      "neige24": 230,
-      "limite": 1150,
-      "chute": 10,
-      "chuteDate": "19/12/2026",
-      "avalanche": 2,
-      "avalancheLib": "Limité"
+      "neige24": 260,
+      "limite": 1200,
+      "chute": 50,
+      "chuteDate": "20/12/2026",
+      "avalanche": 3,
+      "avalancheLib": "Marqué"
     },
     {
       "lieu": "ARC 2000",
       "alt": 2000,
-      "ciel": "Couvert, faibles chutes de neige",
-      "matin": -3,
-      "aprem": 3,
-      "vent": 0,
-      "dir": "",
-      "hauteur": 80,
+      "ciel": "Couvert, chutes de neige modérées ou fortes",
+      "matin": -2,
+      "aprem": -1,
+      "vent": 7,
+      "dir": "N",
+      "hauteur": null,
       "qualite": "DOUCE",
-      "neige24": null,
-      "limite": null,
-      "chute": 3,
-      "chuteDate": "14/12/2026",
-      "avalanche": 2,
-      "avalancheLib": "Limité"
+      "neige24": 112,
+      "limite": 1200,
+      "chute": 26,
+      "chuteDate": "20/12/2026",
+      "avalanche": 3,
+      "avalancheLib": "Marqué"
     },
     {
       "lieu": "ARC 1800",
       "alt": 1800,
-      "ciel": "Couvert, faibles chutes de neige",
-      "matin": -2,
-      "aprem": 4,
-      "vent": 2,
-      "dir": "NE",
-      "hauteur": 30,
+      "ciel": "Ciel variable, pluies faibles",
+      "matin": -1,
+      "aprem": 0,
+      "vent": 3,
+      "dir": "N",
+      "hauteur": null,
       "qualite": "DURE",
-      "neige24": null,
-      "limite": null,
-      "chute": 15,
-      "chuteDate": "11/12/2026",
-      "avalanche": 2,
-      "avalancheLib": "Limité"
+      "neige24": 45,
+      "limite": 1200,
+      "chute": 20,
+      "chuteDate": "20/12/2026",
+      "avalanche": 3,
+      "avalancheLib": "Marqué"
     },
     {
       "lieu": "ARC 1600",
       "alt": 1600,
-      "ciel": "Couvert, faibles chutes de neige",
-      "matin": -2,
-      "aprem": 4,
+      "ciel": "Ciel variable, pluies faibles",
+      "matin": 0,
+      "aprem": 2,
       "vent": 4,
       "dir": "N",
-      "hauteur": 25,
+      "hauteur": null,
       "qualite": "DURE",
-      "neige24": null,
-      "limite": null,
-      "chute": 15,
-      "chuteDate": "11/12/2026",
-      "avalanche": 2,
-      "avalancheLib": "Limité"
+      "neige24": 45,
+      "limite": 1200,
+      "chute": 20,
+      "chuteDate": "20/12/2026",
+      "avalanche": 3,
+      "avalancheLib": "Marqué"
     },
     {
       "lieu": "BOURG ST MAURICE",
       "alt": 800,
       "ciel": "Ciel variable, pluies faibles",
-      "matin": 2,
+      "matin": 3,
       "aprem": 5,
       "vent": 4,
       "dir": "N",
-      "hauteur": 0,
+      "hauteur": null,
       "qualite": "",
-      "neige24": null,
-      "limite": null,
+      "neige24": 0,
+      "limite": 1200,
       "chute": 5,
       "chuteDate": "14/03/2026",
       "avalanche": null,
@@ -192,8 +192,8 @@
               "ty": "FUNI",
               "c": "",
               "nm": "FUNICULAIRE",
-              "hr": "07:30–23:00",
-              "e": "P"
+              "hr": "07:30–21:00",
+              "e": "O"
             },
             {
               "ty": "TSD",
@@ -221,8 +221,7 @@
               "c": "",
               "nm": "CLOCHERET",
               "hr": "09:15–16:10",
-              "e": "P",
-              "no": "Pas d'accès / No access to Arc 2000"
+              "e": "P"
             },
             {
               "ty": "TS",
@@ -257,8 +256,8 @@
               "ty": "TK",
               "c": "",
               "nm": "VEZAILLE",
-              "hr": "07:00–16:20",
-              "e": "O"
+              "hr": "09:15–16:20",
+              "e": "F"
             },
             {
               "ty": "",
@@ -272,7 +271,7 @@
               "c": "v",
               "nm": "PISTE DES ANIMAUX",
               "hr": "09:00–17:10",
-              "e": "P"
+              "e": "O"
             },
             {
               "ty": "",
@@ -286,7 +285,7 @@
               "c": "b",
               "nm": "ARPETTE 1",
               "hr": "09:00–17:00",
-              "e": "P",
+              "e": "O",
               "no": "Partiellement ouverte"
             },
             {
@@ -322,21 +321,21 @@
               "c": "b",
               "nm": "COMBETTES",
               "hr": "09:00–17:10",
-              "e": "P"
+              "e": "O"
             },
             {
               "ty": "",
               "c": "b",
               "nm": "GOLLET",
               "hr": "09:00–17:00",
-              "e": "P"
+              "e": "O"
             },
             {
               "ty": "",
               "c": "b",
               "nm": "LUTINS",
               "hr": "09:00–17:00",
-              "e": "P"
+              "e": "O"
             },
             {
               "ty": "",
@@ -350,22 +349,21 @@
               "c": "b",
               "nm": "TRAVERSEE 1",
               "hr": "09:00–17:00",
-              "e": "F",
-              "no": "Manque de neige"
+              "e": "O"
             },
             {
               "ty": "",
               "c": "r",
               "nm": "AROLLES",
               "hr": "09:00–17:00",
-              "e": "P"
+              "e": "O"
             },
             {
               "ty": "",
               "c": "r",
               "nm": "CACHETTE",
               "hr": "09:00–17:00",
-              "e": "P"
+              "e": "O"
             },
             {
               "ty": "",
@@ -407,7 +405,7 @@
               "c": "n",
               "nm": "ROUELLES",
               "hr": "09:00–17:00",
-              "e": "P",
+              "e": "O",
               "no": "Partiellement ouverte"
             }
           ]
@@ -419,7 +417,7 @@
       "sections": [
         {
           "titre": "Remontées Mécaniques",
-          "ouv": 0,
+          "ouv": 3,
           "tot": 10,
           "items": [
             {
@@ -427,7 +425,7 @@
               "c": "",
               "nm": "DAHU",
               "hr": "08:30–23:00",
-              "e": "P"
+              "e": "O"
             },
             {
               "ty": "TC",
@@ -448,7 +446,7 @@
               "c": "",
               "nm": "VILLARDS",
               "hr": "09:00–19:30",
-              "e": "P",
+              "e": "O",
               "no": "Ski de nuit sur la piste des Minis"
             },
             {
@@ -494,28 +492,28 @@
               "c": "",
               "nm": "1ers VIRAGES 1800",
               "hr": "09:00–19:30",
-              "e": "P"
+              "e": "O"
             },
             {
               "ty": "",
               "c": "v",
               "nm": "1ERE GLISSE 1800",
               "hr": "10:15–17:00",
-              "e": "P"
+              "e": "O"
             },
             {
               "ty": "",
               "c": "v",
               "nm": "1ERS VIRAGES 1800",
               "hr": "09:15–17:10",
-              "e": "P"
+              "e": "O"
             },
             {
               "ty": "",
               "c": "v",
               "nm": "Piste des Minis",
               "hr": "09:00–20:00",
-              "e": "P"
+              "e": "O"
             },
             {
               "ty": "",
@@ -536,7 +534,7 @@
               "c": "b",
               "nm": "BELVEDERE 2",
               "hr": "09:00–17:00",
-              "e": "P"
+              "e": "O"
             },
             {
               "ty": "",
@@ -667,7 +665,7 @@
       "sections": [
         {
           "titre": "Remontées Mécaniques",
-          "ouv": 0,
+          "ouv": 1,
           "tot": 18,
           "items": [
             {
@@ -675,7 +673,7 @@
               "c": "",
               "nm": "AIGUILLE ROUGE",
               "hr": "09:45–15:35",
-              "e": "P"
+              "e": "F"
             },
             {
               "ty": "TC",
@@ -713,7 +711,7 @@
               "nm": "COMBORCIERE",
               "hr": "09:00–16:25",
               "e": "P",
-              "no": "Accès Arc 1600 seulement"
+              "no": "Accès / Access to Arc 1600"
             },
             {
               "ty": "TSD",
@@ -798,7 +796,7 @@
               "c": "",
               "nm": "CABRIOLET",
               "hr": "08:30–23:30",
-              "e": "P",
+              "e": "O",
               "no": "Fermeture de 21h00 à 21h30."
             },
             {
@@ -820,7 +818,7 @@
               "c": "v",
               "nm": "CHALETS",
               "hr": "09:05–17:10",
-              "e": "P"
+              "e": "O"
             },
             {
               "ty": "",
@@ -883,7 +881,7 @@
               "c": "b",
               "nm": "PISTE À STEF",
               "hr": "08:55–17:10",
-              "e": "P"
+              "e": "O"
             },
             {
               "ty": "",
@@ -918,7 +916,7 @@
               "c": "b",
               "nm": "VALLEE DE L'ARC 1",
               "hr": "08:55–17:10",
-              "e": "P"
+              "e": "O"
             },
             {
               "ty": "",
@@ -1091,7 +1089,7 @@
       "sections": [
         {
           "titre": "Pistes et activités",
-          "ouv": 2,
+          "ouv": 4,
           "tot": 17,
           "items": [
             {
@@ -1134,13 +1132,13 @@
               "c": "",
               "nm": "LUGE 1800",
               "hr": "13:30–20:00",
-              "e": "P"
+              "e": "O"
             },
             {
               "ty": "",
               "c": "",
               "nm": "LUGE 2000",
-              "hr": "10:15–15:40",
+              "hr": "13:00–15:40",
               "e": "P"
             },
             {
@@ -1169,7 +1167,7 @@
               "c": "k",
               "nm": "FORET DE MELEZA",
               "hr": "09:15–17:00",
-              "e": "P"
+              "e": "O"
             },
             {
               "ty": "",
@@ -1182,7 +1180,7 @@
               "ty": "",
               "c": "k",
               "nm": "LA TYROLIENNE DE L'AIGUILLE ROUGE",
-              "hr": "09:25–16:05",
+              "hr": "13:00–16:05",
               "e": "P"
             },
             {
@@ -1222,7 +1220,7 @@
       "sections": [
         {
           "titre": "Pistes et activités",
-          "ouv": 7,
+          "ouv": 8,
           "tot": 13,
           "items": [
             {
@@ -1238,7 +1236,7 @@
               "nm": "CHEMIN DE BELLECOTE",
               "hr": "—",
               "e": "O",
-              "no": "Damé et praticable"
+              "no": "Non damé mais praticable"
             },
             {
               "ty": "",
@@ -1262,7 +1260,7 @@
               "nm": "CHEMIN DE SOLLIET (0 km)",
               "hr": "09:15–15:40",
               "e": "P",
-              "no": "Non damé mais praticable"
+              "no": "Non balisé et non praticable"
             },
             {
               "ty": "",
@@ -1277,8 +1275,8 @@
               "c": "k",
               "nm": "CHEMIN DU CANAL",
               "hr": "09:00–17:00",
-              "e": "P",
-              "no": "Damé et praticable"
+              "e": "O",
+              "no": "Damé et praticable jusqu'au paravalanche."
             },
             {
               "ty": "",
@@ -1302,28 +1300,31 @@
               "nm": "CHEMIN LES SAPINS",
               "hr": "—",
               "e": "O",
-              "no": "Non damé mais praticable"
+              "no": "Damé et praticable"
             },
             {
               "ty": "",
               "c": "k",
               "nm": "CHEMIN VILLAGE IGLOO (0 km)",
               "hr": "08:55–16:25",
-              "e": "P"
+              "e": "F",
+              "no": "Non damé et non praticable"
             },
             {
               "ty": "",
               "c": "k",
               "nm": "COL DE LA CHAL",
               "hr": "09:05–16:00",
-              "e": "P"
+              "e": "F",
+              "no": "Non damé et non praticable"
             },
             {
               "ty": "",
               "c": "k",
               "nm": "TOUR RETENUE DES TUFFES",
               "hr": "08:55–16:25",
-              "e": "P"
+              "e": "F",
+              "no": "Non damé et non praticable"
             }
           ]
         }
@@ -1374,7 +1375,7 @@
       "sections": [
         {
           "titre": "Pistes et activités",
-          "ouv": 0,
+          "ouv": 11,
           "tot": 11,
           "items": [
             {
@@ -1382,77 +1383,77 @@
               "c": "k",
               "nm": "ESPACE ESF 1800",
               "hr": "09:15–17:15",
-              "e": "P"
+              "e": "O"
             },
             {
               "ty": "",
               "c": "k",
               "nm": "JARDIN A AVENTURES",
               "hr": "09:15–17:15",
-              "e": "P"
+              "e": "O"
             },
             {
               "ty": "",
               "c": "k",
               "nm": "JARDIN CLUB MED 1600",
               "hr": "09:15–17:15",
-              "e": "P"
+              "e": "O"
             },
             {
               "ty": "",
               "c": "k",
               "nm": "JARDIN ESF 1600",
               "hr": "09:15–17:15",
-              "e": "P"
+              "e": "O"
             },
             {
               "ty": "",
               "c": "k",
               "nm": "JARDIN ESF 2000",
               "hr": "09:15–17:15",
-              "e": "P"
+              "e": "O"
             },
             {
               "ty": "",
               "c": "k",
               "nm": "JARDIN ESF PEISEY CLUB MED",
               "hr": "09:15–17:15",
-              "e": "P"
+              "e": "O"
             },
             {
               "ty": "",
               "c": "k",
               "nm": "JARDIN EVO2 - ARC 1950",
               "hr": "09:15–17:15",
-              "e": "P"
+              "e": "O"
             },
             {
               "ty": "",
               "c": "k",
               "nm": "JARDIN EVO2 - ARC 2000",
               "hr": "09:15–17:15",
-              "e": "P"
+              "e": "O"
             },
             {
               "ty": "",
               "c": "k",
               "nm": "JARDIN PEISEY BAS",
               "hr": "09:15–17:15",
-              "e": "P"
+              "e": "O"
             },
             {
               "ty": "",
               "c": "k",
               "nm": "JARDIN PEISEY HAUT",
               "hr": "09:15–17:15",
-              "e": "P"
+              "e": "O"
             },
             {
               "ty": "",
               "c": "k",
               "nm": "JARDIN VALLANDRY HAUT",
               "hr": "09:15–17:15",
-              "e": "P"
+              "e": "O"
             }
           ]
         }
@@ -1463,7 +1464,7 @@
       "sections": [
         {
           "titre": "Liaisons",
-          "ouv": 0,
+          "ouv": 3,
           "tot": 4,
           "items": [
             {
@@ -1471,21 +1472,21 @@
               "c": "k",
               "nm": "ARC 1600 / ARC 2000",
               "hr": "09:00–17:05",
-              "e": "P"
+              "e": "O"
             },
             {
               "ty": "",
               "c": "k",
               "nm": "ARC 1800 / ARC 2000",
               "hr": "09:00–17:00",
-              "e": "P"
+              "e": "O"
             },
             {
               "ty": "",
               "c": "k",
               "nm": "ARC 2000 / PEISEY VALLANDRY",
               "hr": "09:00–17:00",
-              "e": "P"
+              "e": "O"
             },
             {
               "ty": "",
@@ -1503,7 +1504,7 @@
       "sections": [
         {
           "titre": "Remontées Mécaniques",
-          "ouv": 0,
+          "ouv": 1,
           "tot": 10,
           "items": [
             {
@@ -1511,7 +1512,7 @@
               "c": "",
               "nm": "TELEVILLAGE",
               "hr": "08:30–19:30",
-              "e": "P"
+              "e": "O"
             },
             {
               "ty": "TC",
@@ -1581,21 +1582,21 @@
               "c": "v",
               "nm": "1ERE GLISSE VALLANDRY",
               "hr": "09:15–17:00",
-              "e": "P"
+              "e": "O"
             },
             {
               "ty": "",
               "c": "v",
               "nm": "1ERS VIRAGES VALLANDRY",
               "hr": "09:15–17:00",
-              "e": "P"
+              "e": "O"
             },
             {
               "ty": "",
               "c": "v",
               "nm": "CABRI",
               "hr": "09:00–17:00",
-              "e": "P"
+              "e": "O"
             },
             {
               "ty": "",
@@ -1616,14 +1617,14 @@
               "c": "b",
               "nm": "FORET 1",
               "hr": "09:00–17:00",
-              "e": "P"
+              "e": "O"
             },
             {
               "ty": "",
               "c": "b",
               "nm": "FORET 2",
               "hr": "09:00–17:00",
-              "e": "P"
+              "e": "O"
             },
             {
               "ty": "",
@@ -1644,7 +1645,7 @@
               "c": "b",
               "nm": "PARCHEY",
               "hr": "08:50–17:00",
-              "e": "P",
+              "e": "O",
               "no": "Partiellement ouverte"
             },
             {
@@ -1659,7 +1660,7 @@
               "c": "b",
               "nm": "PONEY",
               "hr": "09:00–17:00",
-              "e": "P"
+              "e": "O"
             },
             {
               "ty": "",
@@ -1687,7 +1688,7 @@
               "c": "r",
               "nm": "AIGLE",
               "hr": "09:00–17:00",
-              "e": "P"
+              "e": "O"
             },
             {
               "ty": "",
@@ -1709,7 +1710,7 @@
               "c": "r",
               "nm": "MOREY",
               "hr": "09:00–17:00",
-              "e": "P",
+              "e": "O",
               "no": "Partiellement ouverte"
             },
             {
@@ -1753,7 +1754,7 @@
               "c": "n",
               "nm": "ECUREUILS",
               "hr": "09:00–17:00",
-              "e": "P",
+              "e": "O",
               "no": "Partiellement ouverte"
             }
           ]
@@ -1788,7 +1789,7 @@
               "nm": "RHONAZ",
               "hr": "—",
               "e": "O",
-              "no": "Pause/Break : 12:30-13:30"
+              "no": "Fermeture de 12h30 à 13h30"
             },
             {
               "ty": "TLC",
@@ -1823,7 +1824,7 @@
               "c": "b",
               "nm": "VILLAROGER",
               "hr": "09:15–17:30",
-              "e": "P"
+              "e": "O"
             },
             {
               "ty": "",
@@ -1856,7 +1857,7 @@
       "sections": [
         {
           "titre": "Pistes et activités",
-          "ouv": 0,
+          "ouv": 2,
           "tot": 16,
           "items": [
             {
@@ -1864,7 +1865,7 @@
               "c": "v",
               "nm": "L'EAU SALEE (STADE DE BIATHLON) (1.1 km)",
               "hr": "09:00–17:00",
-              "e": "F"
+              "e": "O"
             },
             {
               "ty": "",
@@ -1899,7 +1900,7 @@
               "c": "b",
               "nm": "LES DZIRPES (1.6 km)",
               "hr": "09:00–17:00",
-              "e": "F"
+              "e": "O"
             },
             {
               "ty": "",
