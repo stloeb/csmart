@@ -3,8 +3,8 @@
   "ecusson": "LA",
   "station": "LES ARCS",
   "soustitre": "Arc 1950 · Paradiski · Bulletin du domaine",
-  "maj": "2026-12-20T16:57:00",
-  "collecte": "2026-12-20T15:58:06.600Z",
+  "maj": "2026-12-20T20:54:00",
+  "collecte": "2026-12-20T19:54:50.464Z",
   "source": "Lumiplan",
   "hero": [
     {
@@ -22,7 +22,7 @@
     {
       "k": "Vent",
       "v": "7 km/h",
-      "l": "Secteur N",
+      "l": "Secteur O",
       "c": "w"
     },
     {
@@ -96,11 +96,11 @@
       "matin": -9,
       "aprem": -3,
       "vent": 7,
-      "dir": "N",
+      "dir": "O",
       "hauteur": null,
       "qualite": "DOUCE",
       "neige24": 260,
-      "limite": 1200,
+      "limite": 1000,
       "chute": 50,
       "chuteDate": "20/12/2026",
       "avalanche": 3,
@@ -113,11 +113,11 @@
       "matin": -2,
       "aprem": -1,
       "vent": 7,
-      "dir": "N",
+      "dir": "O",
       "hauteur": null,
       "qualite": "DOUCE",
       "neige24": 112,
-      "limite": 1200,
+      "limite": 1000,
       "chute": 26,
       "chuteDate": "20/12/2026",
       "avalanche": 3,
@@ -128,13 +128,13 @@
       "alt": 1800,
       "ciel": "Ciel variable, pluies faibles",
       "matin": -1,
-      "aprem": 0,
-      "vent": 3,
-      "dir": "N",
+      "aprem": -2,
+      "vent": 4,
+      "dir": "SO",
       "hauteur": null,
       "qualite": "DURE",
       "neige24": 45,
-      "limite": 1200,
+      "limite": 1000,
       "chute": 20,
       "chuteDate": "20/12/2026",
       "avalanche": 3,
@@ -151,7 +151,7 @@
       "hauteur": null,
       "qualite": "DURE",
       "neige24": 45,
-      "limite": 1200,
+      "limite": 1000,
       "chute": 20,
       "chuteDate": "20/12/2026",
       "avalanche": 3,
@@ -162,13 +162,13 @@
       "alt": 800,
       "ciel": "Ciel variable, pluies faibles",
       "matin": 3,
-      "aprem": 5,
+      "aprem": 2,
       "vent": 4,
       "dir": "N",
       "hauteur": null,
       "qualite": "",
       "neige24": 0,
-      "limite": 1200,
+      "limite": 1000,
       "chute": 5,
       "chuteDate": "14/03/2026",
       "avalanche": null,
@@ -271,7 +271,7 @@
               "c": "v",
               "nm": "PISTE DES ANIMAUX",
               "hr": "09:00–17:10",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
@@ -285,7 +285,7 @@
               "c": "b",
               "nm": "ARPETTE 1",
               "hr": "09:00–17:00",
-              "e": "O",
+              "e": "P",
               "no": "Partiellement ouverte"
             },
             {
@@ -321,21 +321,21 @@
               "c": "b",
               "nm": "COMBETTES",
               "hr": "09:00–17:10",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
               "c": "b",
               "nm": "GOLLET",
               "hr": "09:00–17:00",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
               "c": "b",
               "nm": "LUTINS",
               "hr": "09:00–17:00",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
@@ -349,21 +349,21 @@
               "c": "b",
               "nm": "TRAVERSEE 1",
               "hr": "09:00–17:00",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
               "c": "r",
               "nm": "AROLLES",
               "hr": "09:00–17:00",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
               "c": "r",
               "nm": "CACHETTE",
               "hr": "09:00–17:00",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
@@ -405,7 +405,7 @@
               "c": "n",
               "nm": "ROUELLES",
               "hr": "09:00–17:00",
-              "e": "O",
+              "e": "P",
               "no": "Partiellement ouverte"
             }
           ]
@@ -417,7 +417,7 @@
       "sections": [
         {
           "titre": "Remontées Mécaniques",
-          "ouv": 3,
+          "ouv": 1,
           "tot": 10,
           "items": [
             {
@@ -446,7 +446,7 @@
               "c": "",
               "nm": "VILLARDS",
               "hr": "09:00–19:30",
-              "e": "O",
+              "e": "P",
               "no": "Ski de nuit sur la piste des Minis"
             },
             {
@@ -492,28 +492,28 @@
               "c": "",
               "nm": "1ers VIRAGES 1800",
               "hr": "09:00–19:30",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
               "c": "v",
               "nm": "1ERE GLISSE 1800",
               "hr": "10:15–17:00",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
               "c": "v",
               "nm": "1ERS VIRAGES 1800",
               "hr": "09:15–17:10",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
               "c": "v",
               "nm": "Piste des Minis",
               "hr": "09:00–20:00",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
@@ -534,7 +534,7 @@
               "c": "b",
               "nm": "BELVEDERE 2",
               "hr": "09:00–17:00",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
@@ -818,7 +818,7 @@
               "c": "v",
               "nm": "CHALETS",
               "hr": "09:05–17:10",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
@@ -881,7 +881,7 @@
               "c": "b",
               "nm": "PISTE À STEF",
               "hr": "08:55–17:10",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
@@ -916,7 +916,7 @@
               "c": "b",
               "nm": "VALLEE DE L'ARC 1",
               "hr": "08:55–17:10",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
@@ -1089,7 +1089,7 @@
       "sections": [
         {
           "titre": "Pistes et activités",
-          "ouv": 4,
+          "ouv": 2,
           "tot": 17,
           "items": [
             {
@@ -1132,7 +1132,7 @@
               "c": "",
               "nm": "LUGE 1800",
               "hr": "13:30–20:00",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
@@ -1167,7 +1167,7 @@
               "c": "k",
               "nm": "FORET DE MELEZA",
               "hr": "09:15–17:00",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
@@ -1220,7 +1220,7 @@
       "sections": [
         {
           "titre": "Pistes et activités",
-          "ouv": 8,
+          "ouv": 7,
           "tot": 13,
           "items": [
             {
@@ -1275,7 +1275,7 @@
               "c": "k",
               "nm": "CHEMIN DU CANAL",
               "hr": "09:00–17:00",
-              "e": "O",
+              "e": "P",
               "no": "Damé et praticable jusqu'au paravalanche."
             },
             {
@@ -1375,7 +1375,7 @@
       "sections": [
         {
           "titre": "Pistes et activités",
-          "ouv": 11,
+          "ouv": 0,
           "tot": 11,
           "items": [
             {
@@ -1383,77 +1383,77 @@
               "c": "k",
               "nm": "ESPACE ESF 1800",
               "hr": "09:15–17:15",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
               "c": "k",
               "nm": "JARDIN A AVENTURES",
               "hr": "09:15–17:15",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
               "c": "k",
               "nm": "JARDIN CLUB MED 1600",
               "hr": "09:15–17:15",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
               "c": "k",
               "nm": "JARDIN ESF 1600",
               "hr": "09:15–17:15",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
               "c": "k",
               "nm": "JARDIN ESF 2000",
               "hr": "09:15–17:15",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
               "c": "k",
               "nm": "JARDIN ESF PEISEY CLUB MED",
               "hr": "09:15–17:15",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
               "c": "k",
               "nm": "JARDIN EVO2 - ARC 1950",
               "hr": "09:15–17:15",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
               "c": "k",
               "nm": "JARDIN EVO2 - ARC 2000",
               "hr": "09:15–17:15",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
               "c": "k",
               "nm": "JARDIN PEISEY BAS",
               "hr": "09:15–17:15",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
               "c": "k",
               "nm": "JARDIN PEISEY HAUT",
               "hr": "09:15–17:15",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
               "c": "k",
               "nm": "JARDIN VALLANDRY HAUT",
               "hr": "09:15–17:15",
-              "e": "O"
+              "e": "P"
             }
           ]
         }
@@ -1464,7 +1464,7 @@
       "sections": [
         {
           "titre": "Liaisons",
-          "ouv": 3,
+          "ouv": 0,
           "tot": 4,
           "items": [
             {
@@ -1472,21 +1472,21 @@
               "c": "k",
               "nm": "ARC 1600 / ARC 2000",
               "hr": "09:00–17:05",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
               "c": "k",
               "nm": "ARC 1800 / ARC 2000",
               "hr": "09:00–17:00",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
               "c": "k",
               "nm": "ARC 2000 / PEISEY VALLANDRY",
               "hr": "09:00–17:00",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
@@ -1504,7 +1504,7 @@
       "sections": [
         {
           "titre": "Remontées Mécaniques",
-          "ouv": 1,
+          "ouv": 0,
           "tot": 10,
           "items": [
             {
@@ -1512,7 +1512,7 @@
               "c": "",
               "nm": "TELEVILLAGE",
               "hr": "08:30–19:30",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "TC",
@@ -1582,21 +1582,21 @@
               "c": "v",
               "nm": "1ERE GLISSE VALLANDRY",
               "hr": "09:15–17:00",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
               "c": "v",
               "nm": "1ERS VIRAGES VALLANDRY",
               "hr": "09:15–17:00",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
               "c": "v",
               "nm": "CABRI",
               "hr": "09:00–17:00",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
@@ -1617,14 +1617,14 @@
               "c": "b",
               "nm": "FORET 1",
               "hr": "09:00–17:00",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
               "c": "b",
               "nm": "FORET 2",
               "hr": "09:00–17:00",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
@@ -1645,7 +1645,7 @@
               "c": "b",
               "nm": "PARCHEY",
               "hr": "08:50–17:00",
-              "e": "O",
+              "e": "P",
               "no": "Partiellement ouverte"
             },
             {
@@ -1660,7 +1660,7 @@
               "c": "b",
               "nm": "PONEY",
               "hr": "09:00–17:00",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
@@ -1688,7 +1688,7 @@
               "c": "r",
               "nm": "AIGLE",
               "hr": "09:00–17:00",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
@@ -1710,7 +1710,7 @@
               "c": "r",
               "nm": "MOREY",
               "hr": "09:00–17:00",
-              "e": "O",
+              "e": "P",
               "no": "Partiellement ouverte"
             },
             {
@@ -1754,7 +1754,7 @@
               "c": "n",
               "nm": "ECUREUILS",
               "hr": "09:00–17:00",
-              "e": "O",
+              "e": "P",
               "no": "Partiellement ouverte"
             }
           ]
@@ -1824,7 +1824,7 @@
               "c": "b",
               "nm": "VILLAROGER",
               "hr": "09:15–17:30",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
