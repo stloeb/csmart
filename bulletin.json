@@ -3,19 +3,19 @@
   "ecusson": "LA",
   "station": "LES ARCS",
   "soustitre": "Arc 1950 · Paradiski · Bulletin du domaine",
-  "maj": "2026-12-23T20:13:00",
-  "collecte": "2026-12-23T19:13:41.913Z",
+  "maj": "2026-12-24T00:48:00",
+  "collecte": "2026-12-23T23:48:48.757Z",
   "source": "Lumiplan",
   "hero": [
     {
       "k": "Temp. sommet",
-      "v": "-6°",
+      "v": "3°",
       "l": "GRAND COL · 3000 m",
       "c": ""
     },
     {
       "k": "Temp. station",
-      "v": "-4°",
+      "v": "3°",
       "l": "ARC 2000 · 2000 m",
       "c": "n"
     },
@@ -92,9 +92,9 @@
     {
       "lieu": "GRAND COL",
       "alt": 3000,
-      "ciel": "Belles éclaircies, passages nuageux",
-      "matin": -10,
-      "aprem": -6,
+      "ciel": "Soleil voilé",
+      "matin": -2,
+      "aprem": 3,
       "vent": 4,
       "dir": "N",
       "hauteur": 250,
@@ -109,9 +109,9 @@
     {
       "lieu": "ARC 2000",
       "alt": 2000,
-      "ciel": "Belles éclaircies, passages nuageux",
-      "matin": -8,
-      "aprem": -4,
+      "ciel": "Soleil voilé",
+      "matin": -2,
+      "aprem": 3,
       "vent": 4,
       "dir": "N",
       "hauteur": 114,
@@ -126,10 +126,10 @@
     {
       "lieu": "ARC 1800",
       "alt": 1800,
-      "ciel": "Belles éclaircies, passages nuageux",
-      "matin": -3,
-      "aprem": -2,
-      "vent": 6,
+      "ciel": "Soleil voilé",
+      "matin": 1,
+      "aprem": 5,
+      "vent": 3,
       "dir": "S",
       "hauteur": 49,
       "qualite": "DURE",
@@ -143,9 +143,9 @@
     {
       "lieu": "ARC 1600",
       "alt": 1600,
-      "ciel": "Belles éclaircies, passages nuageux",
-      "matin": -3,
-      "aprem": null,
+      "ciel": "Soleil voilé",
+      "matin": 0,
+      "aprem": 7,
       "vent": 4,
       "dir": "N",
       "hauteur": 48,
@@ -160,9 +160,9 @@
     {
       "lieu": "BOURG ST MAURICE",
       "alt": 800,
-      "ciel": "Très nuageux, courtes éclaircies",
+      "ciel": "Soleil voilé",
       "matin": 0,
-      "aprem": 3,
+      "aprem": 7,
       "vent": 4,
       "dir": "N",
       "hauteur": 0,
@@ -185,7 +185,7 @@
       "sections": [
         {
           "titre": "Remontées Mécaniques",
-          "ouv": 1,
+          "ouv": 0,
           "tot": 10,
           "items": [
             {
@@ -193,7 +193,7 @@
               "c": "",
               "nm": "FUNICULAIRE",
               "hr": "07:30–21:00",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "TSD",
@@ -416,7 +416,7 @@
       "sections": [
         {
           "titre": "Remontées Mécaniques",
-          "ouv": 1,
+          "ouv": 0,
           "tot": 10,
           "items": [
             {
@@ -424,7 +424,7 @@
               "c": "",
               "nm": "DAHU",
               "hr": "08:30–23:00",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "TC",
@@ -664,7 +664,7 @@
       "sections": [
         {
           "titre": "Remontées Mécaniques",
-          "ouv": 1,
+          "ouv": 0,
           "tot": 18,
           "items": [
             {
@@ -796,7 +796,7 @@
               "c": "",
               "nm": "CABRIOLET",
               "hr": "08:30–23:30",
-              "e": "O",
+              "e": "P",
               "no": "Pause de 21h00à 21h30"
             },
             {
