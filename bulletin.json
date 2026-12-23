@@ -3,33 +3,33 @@
   "ecusson": "LA",
   "station": "LES ARCS",
   "soustitre": "Arc 1950 · Paradiski · Bulletin du domaine",
-  "maj": "2026-12-22T20:33:00",
-  "collecte": "2026-12-22T19:34:10.725Z",
+  "maj": "2026-12-23T01:12:00",
+  "collecte": "2026-12-23T00:12:49.787Z",
   "source": "Lumiplan",
   "hero": [
     {
       "k": "Temp. sommet",
-      "v": "-5°",
+      "v": "0°",
       "l": "GRAND COL · 3000 m",
       "c": ""
     },
     {
       "k": "Temp. station",
-      "v": "-4°",
+      "v": "0°",
       "l": "ARC 2000 · 2000 m",
       "c": "n"
     },
     {
-      "k": "Vent",
-      "v": "4 km/h",
-      "l": "Secteur N",
-      "c": "w"
+      "k": "Neige au sommet",
+      "v": "255 cm",
+      "l": "DOUCE",
+      "c": "n"
     },
     {
-      "k": "Neige sur 24 h",
+      "k": "Neige en station",
       "v": "114 cm",
       "l": "DOUCE",
-      "c": ""
+      "c": "n"
     },
     {
       "k": "Dernière chute",
@@ -92,15 +92,15 @@
     {
       "lieu": "GRAND COL",
       "alt": 3000,
-      "ciel": "Très nuageux, courtes éclaircies",
-      "matin": -9,
-      "aprem": -5,
-      "vent": 4,
-      "dir": "N",
-      "hauteur": null,
+      "ciel": "Soleil voilé",
+      "matin": -3,
+      "aprem": 0,
+      "vent": 7,
+      "dir": "E",
+      "hauteur": 255,
       "qualite": "DOUCE",
-      "neige24": 255,
-      "limite": 950,
+      "neige24": null,
+      "limite": null,
       "chute": 61,
       "chuteDate": "22/12/2026",
       "avalanche": 3,
@@ -109,15 +109,15 @@
     {
       "lieu": "ARC 2000",
       "alt": 2000,
-      "ciel": "Très nuageux, courtes éclaircies",
-      "matin": -7,
-      "aprem": -4,
-      "vent": 4,
-      "dir": "N",
-      "hauteur": null,
+      "ciel": "Soleil voilé",
+      "matin": -3,
+      "aprem": 0,
+      "vent": 7,
+      "dir": "E",
+      "hauteur": 114,
       "qualite": "DOUCE",
-      "neige24": 114,
-      "limite": 950,
+      "neige24": null,
+      "limite": null,
       "chute": 37,
       "chuteDate": "22/12/2026",
       "avalanche": 3,
@@ -126,15 +126,15 @@
     {
       "lieu": "ARC 1800",
       "alt": 1800,
-      "ciel": "Belles éclaircies, passages nuageux",
-      "matin": -4,
-      "aprem": -2,
-      "vent": 3,
-      "dir": "O",
-      "hauteur": null,
+      "ciel": "Soleil voilé",
+      "matin": -2,
+      "aprem": -1,
+      "vent": 4,
+      "dir": "N",
+      "hauteur": 49,
       "qualite": "DURE",
-      "neige24": 49,
-      "limite": 950,
+      "neige24": null,
+      "limite": null,
       "chute": 26,
       "chuteDate": "22/12/2026",
       "avalanche": 3,
@@ -143,15 +143,15 @@
     {
       "lieu": "ARC 1600",
       "alt": 1600,
-      "ciel": "Belles éclaircies, passages nuageux",
-      "matin": -4,
-      "aprem": -2,
-      "vent": 0,
-      "dir": "",
-      "hauteur": null,
+      "ciel": "Soleil voilé",
+      "matin": 1,
+      "aprem": 4,
+      "vent": 4,
+      "dir": "N",
+      "hauteur": 48,
       "qualite": "DURE",
-      "neige24": 48,
-      "limite": 950,
+      "neige24": null,
+      "limite": null,
       "chute": 25,
       "chuteDate": "22/12/2026",
       "avalanche": 3,
@@ -161,14 +161,14 @@
       "lieu": "BOURG ST MAURICE",
       "alt": 800,
       "ciel": "Belles éclaircies, passages nuageux",
-      "matin": 0,
-      "aprem": 3,
-      "vent": 0,
-      "dir": "",
-      "hauteur": null,
+      "matin": -1,
+      "aprem": 4,
+      "vent": 4,
+      "dir": "N",
+      "hauteur": 0,
       "qualite": "",
-      "neige24": 0,
-      "limite": 800,
+      "neige24": null,
+      "limite": null,
       "chute": 5,
       "chuteDate": "14/03/2026",
       "avalanche": null,
@@ -185,7 +185,7 @@
       "sections": [
         {
           "titre": "Remontées Mécaniques",
-          "ouv": 1,
+          "ouv": 0,
           "tot": 10,
           "items": [
             {
@@ -193,7 +193,7 @@
               "c": "",
               "nm": "FUNICULAIRE",
               "hr": "07:30–21:00",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "TSD",
@@ -417,7 +417,7 @@
       "sections": [
         {
           "titre": "Remontées Mécaniques",
-          "ouv": 1,
+          "ouv": 0,
           "tot": 10,
           "items": [
             {
@@ -425,7 +425,7 @@
               "c": "",
               "nm": "DAHU",
               "hr": "08:30–23:00",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "TC",
@@ -665,7 +665,7 @@
       "sections": [
         {
           "titre": "Remontées Mécaniques",
-          "ouv": 1,
+          "ouv": 0,
           "tot": 18,
           "items": [
             {
@@ -718,7 +718,7 @@
               "ty": "TSD",
               "c": "",
               "nm": "MARMOTTES",
-              "hr": "09:00–18:15",
+              "hr": "09:00–16:40",
               "e": "P"
             },
             {
@@ -797,7 +797,7 @@
               "c": "",
               "nm": "CABRIOLET",
               "hr": "08:30–23:30",
-              "e": "O",
+              "e": "P",
               "no": "Fermeture de 21h00 à 21h30"
             },
             {
