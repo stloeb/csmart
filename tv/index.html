@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CSMART TV</title>
+<!--
+  CSMART TV — socle commun (une seule WebApp pour toutes les couches TV).
+  La couche est reconnue d'après les paramètres de l'adresse :
+    MXTV      : ?room=…&client=…            retour accueil : parent.postMessage("goToHome","*")
+    BetterSTR : ?tv=…&p=…&ru=…&rc=…&lang=…&ts=…&sig=…   retour launcher : window.BetterSTR.close() / history.back()
+  Aucun secret ici : la signature n'est pas vérifiée dans la page (rôle de l'API CSMART).
+  Tant que l'API n'est pas branchée, la page n'affiche que des données publiques de station
+  et un logement d'exemple, jamais de données de séjour.
+  ?diag=1 affiche une bande de diagnostic (paramètres reçus, touches de la télécommande).
+-->
+<style>
+@font-face{font-family:"SG";font-weight:500;src:url(fonts/space-grotesk-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"SG";font-weight:700;src:url(fonts/space-grotesk-latin-700-normal.woff2) format("woff2")}
+html,body{margin:0;height:100%;background:#0B171B;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:#0B171B;color:#F3F6F5;font-family:Inter,Roboto,"Helvetica Neue",Arial,sans-serif;overflow:hidden}
+.scr{position:absolute;inset:0;box-sizing:border-box;padding:64px 96px 56px;display:none;flex-direction:column}
+.scr.on{display:flex}
+.top{display:flex;justify-content:space-between;align-items:center;min-height:88px}
+.brand{display:flex;align-items:center;gap:20px}
+.logo{width:56px;height:56px;border-radius:14px;background:#2FD1A6;color:#0B171B;display:flex;align-items:center;justify-content:center;font:700 28px SG,sans-serif}
+.bt{font:700 28px SG,sans-serif;letter-spacing:.5px}
+.sub{font-size:20px;color:#A9BCB8}
+.clock{text-align:right}.clock b{display:block;font:500 44px/1 SG,sans-serif}.clock span{display:block;font-size:20px;color:#A9BCB8;margin-top:6px}
+.wx{font-size:24px;color:#D5E1DE;margin-right:40px}
+.right{display:flex;align-items:center}
+h1{margin:0;font:700 80px/1.05 SG,sans-serif;letter-spacing:-1.5px}
+.kick{font-size:26px;color:#2FD1A6;font-weight:600;letter-spacing:2px;text-transform:uppercase}
+.lead{margin:6px 0 0;font-size:30px;color:#C6D4D1;max-width:1150px;line-height:1.4}
+.f{outline:none;transition:transform .12s}
+.f:focus,.f.focus{outline:5px solid #fff;outline-offset:6px}
+.tiles{margin-top:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:32px}
+.tile{height:250px;border-radius:24px;background:#16292E;border:2px solid #24414A;padding:30px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between}
+.tile:focus{background:#F3F6F5;color:#0B171B;border-color:#F3F6F5;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.tile:focus .td{color:#3E524E}.tile:focus svg{stroke:#00785F}
+.tile.tv{background:#24414A}
+.tt{font-size:32px;font-weight:600}.td{font-size:21px;color:#A9BCB8;margin-top:6px}
+.foot{margin-top:32px;display:flex;justify-content:space-between;font-size:21px;color:#8FA6A1}
+.back{display:flex;align-items:center;gap:14px;font-size:24px;color:#C6D4D1;padding:12px 24px 12px 16px;border-radius:999px;background:#16292E}
+.grid3{margin-top:40px;display:grid;gap:32px;flex:1;min-height:0}
+.card{border-radius:24px;background:#16292E;border:2px solid #24414A;padding:36px 40px;display:flex;flex-direction:column;gap:20px;min-height:0;box-sizing:border-box}
+.card:focus{border-color:#fff}
+.card h2{margin:0;font-size:32px;font-weight:700}
+.light{background:#F3F6F5;color:#0B171B;border-color:#F3F6F5}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.kpi{background:#0F2126;border-radius:16px;padding:18px 22px}.kpi small{display:block;font-size:19px;color:#A9BCB8}
+.kpi b{display:block;font:700 46px SG,sans-serif;margin:4px 0}.kpi i{font-style:normal;font-size:18px;color:#A9BCB8}
+.kpi.w{background:#3A2A12}.kpi.w b{color:#F2B25C}.kpi.w small,.kpi.w i{color:#F5D7A6}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:22px;color:#D5E1DE;gap:16px}
+.dep{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #D5E0DD}
+.dep b{font:500 42px SG,sans-serif}.dep span{font-size:22px;color:#3E524E}
+.dep.first b{font-size:64px;font-weight:700}.dep.first span{color:#fff;background:#00785F;padding:8px 18px;border-radius:999px;font-weight:700;font-size:24px}
+.pill{font-size:22px;color:#3E524E}
+.box{margin-top:auto;background:#E3EFEB;border-radius:16px;padding:18px 22px;font-size:22px;line-height:1.4}
+.poster{flex:1;min-height:0;border-radius:16px;overflow:hidden;background:#0F2126}.poster img{width:100%;height:100%;object-fit:cover;object-position:top}
+.muted{color:#A9BCB8;font-size:21px;line-height:1.4}
+.big{position:absolute;inset:0;background:#0B171B;display:none;align-items:center;justify-content:center;z-index:5}
+.big.on{display:flex}.big img{max-width:1900px;max-height:1060px}
+iframe.full{position:absolute;inset:0;width:1920px;height:1080px;border:0;display:none;z-index:5;background:#0B171B}
+iframe.full.on{display:block}
+.tag{display:inline-block;font-size:18px;color:#0B171B;background:#F2B25C;border-radius:8px;padding:4px 10px;font-weight:700;margin-left:14px;vertical-align:middle}
+#diag{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.82);color:#9FF2D9;font:18px/1.45 monospace;padding:10px 24px;z-index:9;display:none;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- ACCUEIL -->
+<section class="scr" id="s-home">
+  <svg aria-hidden="true" viewBox="0 0 1920 420" style="position:absolute;left:0;bottom:0;width:1920px;height:420px">
+    <path d="M0 420 L0 250 L180 150 L330 230 L520 70 L700 210 L860 120 L1040 260 L1240 90 L1420 220 L1600 130 L1780 240 L1920 170 L1920 420 Z" fill="#10252A"/>
+    <path d="M0 420 L0 320 L240 240 L430 310 L640 210 L880 320 L1100 230 L1330 320 L1560 250 L1760 320 L1920 280 L1920 420 Z" fill="#132E33"/>
+  </svg>
+  <div style="position:relative;display:flex;flex-direction:column;height:100%">
+    <div class="top">
+      <div class="brand"><div class="logo">C</div><div><div class="bt">CSMART TV</div><div class="sub" data-t="unit"></div></div></div>
+      <div class="right"><div class="wx" id="wx"></div><div class="clock"><b class="hh"></b><span class="dd"></span></div></div>
+    </div>
+    <div style="margin-top:84px;display:flex;flex-direction:column;gap:14px">
+      <div class="kick" id="stay"></div>
+      <h1 style="font-size:104px" id="hello"></h1>
+      <p class="lead" id="lead"></p>
+    </div>
+    <div class="tiles">
+      <a class="tile f" tabindex="0" data-go="logement"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#2FD1A6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><div><div class="tt" data-t="t_log"></div><div class="td" data-t="d_log"></div></div></a>
+      <a class="tile f" tabindex="0" data-go="village"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#2FD1A6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20L9 7l4 6 3-4 6 11z"/><path d="M7.5 10l1.5 1.5 1.3-1.3"/></svg><div><div class="tt" data-t="t_vil"></div><div class="td" data-t="d_vil"></div></div></a>
+      <a class="tile f" tabindex="0" data-go="room"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#2FD1A6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h18M5 17a7 7 0 0 1 14 0M12 8V6M10 6h4"/></svg><div><div class="tt" data-t="t_rs"></div><div class="td" data-t="d_rs"></div></div></a>
+      <a class="tile f" tabindex="0" data-go="plans"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#2FD1A6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><div><div class="tt" data-t="t_pl"></div><div class="td" data-t="d_pl"></div></div></a>
+      <a class="tile tv f" tabindex="0" data-act="tv"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#F3F6F5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="13" rx="2"/><path d="M8 21h8M10 9.5v5l4-2.5z"/></svg><div><div class="tt" data-t="t_tv"></div><div class="td" data-t="d_tv"></div></div></a>
+    </div>
+    <div class="foot"><span data-t="hint"></span><span id="src"></span></div>
+  </div>
+</section>
+
+<!-- MON LOGEMENT (exemple tant que l'API CSMART n'est pas branchée) -->
+<section class="scr" id="s-logement">
+  <div class="top"><a class="back f" tabindex="0" data-act="back">‹ <span data-t="back"></span></a><div class="clock"><b class="hh"></b><span class="dd"></span></div></div>
+  <h1 style="margin-top:40px"><span data-t="t_log"></span><span class="tag" data-t="example"></span></h1>
+  <div class="grid3" style="grid-template-columns:repeat(3,1fr)">
+    <div class="card light f" tabindex="0"><h2>Wi-Fi</h2><div class="pill" data-t="network"></div><div style="font-size:34px;font-weight:600">[…]</div><div class="pill" data-t="password"></div><div style="font-size:34px;font-weight:600">[…]</div><div class="muted" style="margin-top:auto;color:#3E524E" data-t="wifi_note"></div></div>
+    <div class="card f" tabindex="0"><h2 data-t="checkout"></h2><div style="font:700 56px/1.05 SG,sans-serif" data-t="checkout_v"></div><div class="row" data-t="co1"></div><div class="row" data-t="co2"></div><div class="row" data-t="co3"></div></div>
+    <div class="card f" tabindex="0"><h2 data-t="manager"></h2><div class="muted" data-t="manager_note"></div><div style="margin-top:auto;font-size:21px;color:#F2B25C" data-t="urgent"></div></div>
+  </div>
+  <div class="foot"><span data-t="hint_back"></span><span data-t="same_mobile"></span></div>
+</section>
+
+<!-- LE VILLAGE -->
+<section class="scr" id="s-village">
+  <div class="top"><a class="back f" tabindex="0" data-act="back">‹ <span data-t="back"></span></a><div class="clock"><b class="hh"></b><span class="dd"></span></div></div>
+  <h1 style="margin-top:36px" data-t="t_village"></h1>
+  <div class="grid3" style="grid-template-columns:1.05fr 1fr .8fr">
+    <div class="card f" tabindex="0">
+      <div class="row" style="align-items:baseline"><h2 data-t="domaine"></h2><span class="muted" id="bmaj"></span></div>
+      <div class="kpis" id="kpis"></div>
+      <div id="lifts" style="display:flex;flex-direction:column;gap:10px"></div>
+    </div>
+    <div class="card light f" tabindex="0">
+      <h2 data-t="nav_t"></h2><div class="pill" data-t="nav_d"></div>
+      <div id="deps"></div>
+      <div class="box" id="funi"></div>
+    </div>
+    <div class="card f" tabindex="0" data-act="poster">
+      <h2 data-t="anim"></h2>
+      <div class="poster"><img id="poster" alt=""></div>
+      <div class="muted" data-t="anim_d"></div>
+    </div>
+  </div>
+  <div class="foot"><span data-t="src_v"></span><span data-t="auto"></span></div>
+</section>
+
+<!-- ROOM SERVICE -->
+<section class="scr" id="s-room">
+  <div class="top"><a class="back f" tabindex="0" data-act="back">‹ <span data-t="back"></span></a><div class="clock"><b class="hh"></b><span class="dd"></span></div></div>
+  <h1 style="margin-top:36px" data-t="t_rs"></h1>
+  <p class="lead" data-t="rs_lead"></p>
+  <div class="grid3" style="grid-template-columns:1fr 1fr .9fr">
+    <div class="card f" tabindex="0"><h2 style="font-size:40px">L'Arc doré</h2><div class="muted" data-t="rs1"></div><div style="margin-top:auto;color:#2FD1A6;font-size:23px;font-weight:600" data-t="rs_mobile"></div></div>
+    <div class="card f" tabindex="0"><h2 style="font-size:40px">2134</h2><div class="muted" data-t="rs2"></div><div style="margin-top:auto;color:#2FD1A6;font-size:23px;font-weight:600" data-t="rs_mobile"></div></div>
+    <div class="card f" tabindex="0"><h2 data-t="rs_how"></h2><div class="muted" data-t="rs_how_d"></div></div>
+  </div>
+  <div class="foot"><span data-t="hint_back"></span><span data-t="rs_pay"></span></div>
+</section>
+
+<!-- PLANS -->
+<section class="scr" id="s-plans">
+  <div class="top"><a class="back f" tabindex="0" data-act="back">‹ <span data-t="back"></span></a><div class="clock"><b class="hh"></b><span class="dd"></span></div></div>
+  <h1 style="margin-top:36px" data-t="t_pl"></h1>
+  <div class="grid3" style="grid-template-columns:1fr 1fr;margin-top:60px;flex:0 0 360px">
+    <a class="tile f" style="height:auto" tabindex="0" data-plan="ski"><div class="tt" style="font-size:44px" data-t="pl_ski"></div><div class="td" data-t="pl_ski_d"></div></a>
+    <a class="tile f" style="height:auto" tabindex="0" data-plan="pieton"><div class="tt" style="font-size:44px" data-t="pl_vil"></div><div class="td" data-t="pl_vil_d"></div></a>
+  </div>
+  <div class="foot" style="margin-top:auto"><span data-t="hint_back"></span><span>arc1950.com</span></div>
+</section>
+
+<!-- ENTRE DEUX SÉJOURS (BetterSTR : ru vide ; MXTV : client vide) -->
+<section class="scr" id="s-dispo">
+  <div class="top"><div class="brand"><div class="logo">C</div><div class="bt">CSMART TV</div></div><div class="clock"><b class="hh"></b><span class="dd"></span></div></div>
+  <div style="margin:auto 0;display:flex;flex-direction:column;gap:22px;max-width:1300px">
+    <div class="kick" data-t="unit"></div>
+    <h1 style="font-size:112px;line-height:1" data-t="dispo"></h1>
+    <p class="lead" data-t="dispo_d"></p>
+  </div>
+  <div class="tiles" style="grid-template-columns:repeat(3,1fr);margin-top:0">
+    <a class="tile f" tabindex="0" data-go="village" style="height:150px"><div class="tt" data-t="t_vil"></div></a>
+    <a class="tile f" tabindex="0" data-go="plans" style="height:150px"><div class="tt" data-t="t_pl"></div></a>
+    <a class="tile tv f" tabindex="0" data-act="tv" style="height:150px"><div class="tt" data-t="t_tv"></div></a>
+  </div>
+</section>
+
+<div class="big" id="big"><img id="bigimg" alt=""></div>
+<iframe class="full" id="frame" title="Plan"></iframe>
+<div id="diag"></div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var Q=new URLSearchParams(location.search);
+function q(k){var v=Q.get(k);return v==null?"":v;}
+
+/* ---------- 1. Adaptateur de couche TV ---------- */
+var couche="web",sortie=false;
+if(Q.has("room")||Q.has("client")) couche="mxtv";
+else if(Q.has("tv")||Q.has("sig")) couche="betterstr";
+var ctx={
+  couche:couche,
+  appareil: couche==="betterstr"?q("tv"):q("room"),
+  logement: couche==="betterstr"?q("p"):q("room"),
+  sejour:   couche==="betterstr"?(q("ru")||q("rc")):q("client"),
+  lang: (q("lang")||(navigator.language||"fr")).slice(0,2).toLowerCase()
+};
+if(ctx.lang!=="en") ctx.lang="fr";
+// Hors séjour : BetterSTR envoie ru vide entre deux séjours ; MXTV envoie client vide.
+var horsSejour = (couche==="betterstr" && !q("ru")) || (couche==="mxtv" && !q("client"));
+if(Q.get("etat")==="dispo") horsSejour=true; if(Q.get("etat")==="sejour") horsSejour=false;
+
+function quitter(){ // « Regarder la TV » / Retour depuis l'accueil
+  log("quitter → "+couche);
+  if(couche==="mxtv"){ try{parent.postMessage("goToHome","*");}catch(e){} return; }
+  if(couche==="betterstr"){
+    if(window.BetterSTR&&typeof window.BetterSTR.close==="function"){ window.BetterSTR.close(); return; }
+    // Pas de pont JavaScript : on vide l'historique de la web view, qui se ferme quand il n'y a plus de page.
+    sortie=true; if(history.length>1){ history.back(); } else { window.close(); } return;
+  }
+  toast("Dans la box, cette tuile rend la main à l'accueil TV.");
+}
+
+/* ---------- 2. Textes FR / EN ---------- */
+var T={fr:{unit:"Arc 1950 · votre logement",t_log:"Mon logement",d_log:"Wi-Fi, départ, consignes",t_vil:"Le village",d_vil:"Domaine, navettes, animations",t_rs:"Room service",d_rs:"Livré à votre porte",t_pl:"Plans",d_pl:"Pistes et village",t_tv:"Regarder la TV",d_tv:"Chaînes et applications",hint:"Flèches pour choisir · OK pour ouvrir",back:"Retour",example:"exemple",network:"Réseau",password:"Mot de passe",wifi_note:"Rempli par votre gestionnaire dans CSMART.",checkout:"Votre départ",checkout_v:"Calculé depuis votre séjour",co1:"1 · Lave-vaisselle lancé, poubelles au local",co2:"2 · Casier à skis vidé",co3:"3 · Clés selon les consignes du gestionnaire",manager:"Votre gestionnaire",manager_note:"Écrivez-lui depuis CSMART Mobile.",urgent:"Urgence : 112",hint_back:"Retour : touche Retour de la télécommande",same_mobile:"Les mêmes informations dans CSMART Mobile",t_village:"Le village",domaine:"Domaine skiable",nav_t:"Navettes depuis Arc 1950",nav_d:"Direction Arc 1600 et funiculaire",anim:"Animations",anim_d:"Programme de la semaine · OK pour l'agrandir",src_v:"Horaires : lesarcs.com · Programme : arc1950.com",auto:"Mis à jour automatiquement par CSMART",rs_lead:"Les restaurants d'Arc 1950 livrent à votre porte.",rs1:"Cuisine savoyarde · Arc 1950",rs2:"Sushis · Arc 1950",rs_mobile:"Carte et commande dans CSMART Mobile",rs_how:"Comment commander",rs_how_d:"Ouvrez CSMART Mobile sur votre téléphone, rubrique Room service : carte, paiement en ligne et livraison au logement.",rs_pay:"Paiement sécurisé dans CSMART Mobile",pl_ski:"Plan des pistes",pl_ski_d:"Visite guidée du domaine",pl_vil:"Plan du village",pl_vil_d:"Arc 1950 à pied",dispo:"Logement en préparation",dispo_d:"Bienvenue à Arc 1950. Les informations de votre séjour s'afficheront à votre arrivée.",hello_g:"Bienvenue à Arc 1950",stay_g:"CSMART TV",min:"min",in:"dans",none:"Plus de navette ce soir",funi:"Funiculaire",tonight:"Aujourd'hui"},
+en:{unit:"Arc 1950 · your apartment",t_log:"My apartment",d_log:"Wi-Fi, check-out, house rules",t_vil:"The village",d_vil:"Slopes, shuttles, events",t_rs:"Room service",d_rs:"Delivered to your door",t_pl:"Maps",d_pl:"Slopes and village",t_tv:"Watch TV",d_tv:"Channels and apps",hint:"Arrows to choose · OK to open",back:"Back",example:"sample",network:"Network",password:"Password",wifi_note:"Filled in by your host in CSMART.",checkout:"Check-out",checkout_v:"From your booking",co1:"1 · Dishwasher on, rubbish to the bin room",co2:"2 · Ski locker emptied",co3:"3 · Keys as your host explains",manager:"Your host",manager_note:"Message them from CSMART Mobile.",urgent:"Emergency: 112",hint_back:"Back: Back key on the remote",same_mobile:"Same information in CSMART Mobile",t_village:"The village",domaine:"Ski area",nav_t:"Shuttles from Arc 1950",nav_d:"To Arc 1600 and the funicular",anim:"Events",anim_d:"This week's programme · OK to enlarge",src_v:"Timetables: lesarcs.com · Programme: arc1950.com",auto:"Updated automatically by CSMART",rs_lead:"Arc 1950 restaurants deliver to your door.",rs1:"Savoyard food · Arc 1950",rs2:"Sushi · Arc 1950",rs_mobile:"Menu and ordering in CSMART Mobile",rs_how:"How to order",rs_how_d:"Open CSMART Mobile on your phone, Room service: menu, online payment and delivery to your apartment.",rs_pay:"Secure payment in CSMART Mobile",pl_ski:"Ski map",pl_ski_d:"Guided tour of the ski area",pl_vil:"Village map",pl_vil_d:"Arc 1950 on foot",dispo:"Getting ready for you",dispo_d:"Welcome to Arc 1950. Your stay details will appear when you arrive.",hello_g:"Welcome to Arc 1950",stay_g:"CSMART TV",min:"min",in:"in",none:"No more shuttles tonight",funi:"Funicular",tonight:"Today"}};
+var L=T[ctx.lang];
+document.documentElement.lang=ctx.lang;
+document.querySelectorAll("[data-t]").forEach(function(e){var k=e.getAttribute("data-t");if(L[k]!=null)e.textContent=L[k];});
+var loc=ctx.lang==="en"?"en-GB":"fr-FR";
+
+/* ---------- 3. Mise à l'échelle 1920×1080 ---------- */
+var stage=document.getElementById("stage");
+function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform="scale("+s+")";stage.style.left=((innerWidth-1920*s)/2)+"px";stage.style.top=((innerHeight-1080*s)/2)+"px";}
+addEventListener("resize",fit);fit();
+
+/* ---------- 4. Horloge ---------- */
+function tick(){var d=new Date();
+  var hh=d.toLocaleTimeString(loc,{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Paris"});
+  var dd=d.toLocaleDateString(loc,{weekday:"long",day:"numeric",month:"long",timeZone:"Europe/Paris"});
+  document.querySelectorAll(".hh").forEach(function(e){e.textContent=hh;});
+  document.querySelectorAll(".dd").forEach(function(e){e.textContent=dd;});
+}
+tick();setInterval(tick,15000);
+
+/* ---------- 5. Données publiques de station (dépôt CSMART) ---------- */
+function get(u){return fetch(u+(u.indexOf("?")<0?"?":"&")+"_="+Math.floor(Date.now()/600000)).then(function(r){if(!r.ok)throw new Error(u+" "+r.status);return r.json();});}
+var nowParis=function(){var s=new Date().toLocaleString("sv-SE",{timeZone:"Europe/Paris"});return {date:s.slice(0,10),min:+s.slice(11,13)*60+ +s.slice(14,16),wd:new Date(s.replace(" ","T")).getDay()};};
+var leadBits=[];
+function setLead(){document.getElementById("lead").textContent=leadBits.join(" ");}
+
+get("../bulletin.json").then(function(b){
+  var H={};(b.hero||[]).forEach(function(h){H[h.k]=h;});
+  var k=document.getElementById("kpis"),html="";
+  [["Neige au sommet","snow"],["Dernière chute",""],["Temp. station",""],["Risque avalanche","w"]].forEach(function(p){var h=H[p[0]];if(!h)return;
+    html+='<div class="kpi'+(p[1]==="w"?" w":"")+'"><small>'+esc(h.k)+'</small><b>'+esc(h.v)+'</b><i>'+esc(h.l)+'</i></div>';});
+  k.innerHTML=html;
+  var t=H["Temp. station"];if(t)document.getElementById("wx").textContent=t.v+" · "+cap(t.l);
+  var maj=b.maj?new Date(b.maj):null;
+  document.getElementById("bmaj").textContent="Lumiplan"+(maj?" · "+maj.toLocaleTimeString(loc,{hour:"2-digit",minute:"2-digit"}):"");
+  document.getElementById("src").textContent=(ctx.lang==="en"?"Ski report: Lumiplan":"Bulletin du domaine : Lumiplan");
+  var ch=H["Dernière chute"];if(ch&&/\+/.test(ch.v))leadBits.unshift((ctx.lang==="en"?"Fresh snow: ":"Neige fraîche : ")+ch.v+" ("+ch.l.split("·").pop().trim()+").");
+  // remontées ouvertes en soirée
+  var soir=[];(b.blocs||[]).forEach(function(bl){bl.sections.forEach(function(s){s.items.forEach(function(it){var m=/–(\d\d):(\d\d)/.exec(it.hr||"");if(it.ty&&it.ty!=="FUNI"&&m&&+m[1]>=19)soir.push({nm:it.nm,hr:it.hr,no:it.no||"",p:/CABRIOLET/.test(it.nm)?0:(bl.nom==="ARC 2000"?1:2)});});});});
+  soir.sort(function(a,b){return a.p-b.p;});var li=document.getElementById("lifts");
+  li.innerHTML='<div class="muted" style="text-transform:uppercase;letter-spacing:1.5px;font-weight:600;font-size:19px">'+(ctx.lang==="en"?"Open in the evening":"Ouvert en soirée")+'</div>'+
+    soir.slice(0,3).map(function(s){return '<div class="row"><span>'+esc(cap(s.nm.toLowerCase()))+(s.no?' <span class="muted">· '+esc(s.no)+'</span>':'')+'</span><b>'+esc(s.hr)+'</b></div>';}).join("");
+  setLead();
+}).catch(function(e){log("bulletin : "+e.message);});
+
+get("../navettes/horaires.json").then(function(h){
+  var n=nowParis(),nav=null;
+  (h.navettes||[]).forEach(function(x){if(x.ligne==="1950"&&/Arc 1950\/2000 >/.test(x.nom))nav=x;});
+  var per=nav&&nav.periodes.filter(function(p){return p.du<=n.date&&n.date<=p.au;})[0];
+  var out=[];
+  if(per){var i=per.arrets.map(function(a){return a.toUpperCase();}).indexOf("ARC 1950");
+    per.departs.forEach(function(d){var t=d[i];if(!t)return;var m=+t.slice(0,2)*60+ +t.slice(3,5);if(m<240)m+=1440;if(m>=n.min)out.push([t,m-n.min]);});}
+  var html=out.slice(0,4).map(function(o,j){var w=o[1]<60?L.in+" "+o[1]+" "+L.min:L.in+" "+Math.floor(o[1]/60)+" h "+("0"+o[1]%60).slice(-2);
+    return '<div class="dep'+(j===0?" first":"")+'"><b>'+o[0]+'</b><span>'+w+'</span></div>';}).join("");
+  document.getElementById("deps").innerHTML=html||'<div class="dep"><span>'+L.none+'</span></div>';
+  if(out[0]){leadBits.push((ctx.lang==="en"?"Next shuttle to Arc 1600: ":"Prochaine navette pour Arc 1600 : ")+out[0][0]+".");setLead();}
+  // funiculaire du jour
+  var fp=(h.funiculaire||[]).filter(function(p){return p.du<=n.date&&n.date<=p.au;})[0],txt="";
+  if(fp){var J=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+    fp.plages.forEach(function(pl){var s=pl.toLowerCase(),r=/du (\w+) au (\w+)/.exec(s),ok=false;
+      if(r){var a=J.indexOf(r[1]),b=J.indexOf(r[2]);ok=a<=b?(n.wd>=a&&n.wd<=b):(n.wd>=a||n.wd<=b);}
+      else if(s.indexOf(J[n.wd])>=0||/tous les jours|toutes les/.test(s))ok=true;
+      if(ok&&!txt)txt=pl.replace(/^(du \w+ au \w+|le \w+)\s*/i,"");});}
+  document.getElementById("funi").innerHTML='<b>'+L.funi+'</b> Arc 1600 ↔ Bourg-Saint-Maurice'+(txt?' · '+esc(txt):'');
+}).catch(function(e){log("navettes : "+e.message);});
+
+get("../animations/programme.json").then(function(p){var v=(p.visuels||[])[0];if(!v)return;
+  var u="../animations/"+v.fichier+"?v="+(v.v||"");document.getElementById("poster").src=u;document.getElementById("bigimg").src=u;
+}).catch(function(e){log("animations : "+e.message);});
+
+/* ---------- 6. Accueil ---------- */
+document.getElementById("hello").textContent=L.hello_g;
+document.getElementById("stay").textContent=L.stay_g;
+// Le nom du voyageur et les dates viendront de l'API CSMART après vérification de la signature.
+
+/* ---------- 7. Navigation à la télécommande ---------- */
+var cur=null,histo=[];
+function show(id,push){
+  document.querySelectorAll(".scr").forEach(function(s){s.classList.remove("on");});
+  var s=document.getElementById("s-"+id);s.classList.add("on");
+  if(push&&cur)histo.push(cur);cur=id;
+  var f=s.querySelector(id==="home"?'[data-go="village"]':'.f:not([data-act="back"])')||s.querySelector(".f");if(f)f.focus();
+}
+function retour(){
+  if(document.getElementById("frame").classList.contains("on")){closeFrame();return;}
+  if(document.getElementById("big").classList.contains("on")){document.getElementById("big").classList.remove("on");return;}
+  if(histo.length){show(histo.pop(),false);return;}
+  quitter();
+}
+function closeFrame(){var f=document.getElementById("frame");f.classList.remove("on");f.src="about:blank";stage.focus();var a=document.querySelector("#s-plans .f[data-plan]");if(a)a.focus();}
+function activer(el){
+  if(!el)return;
+  if(el.dataset.go)return show(el.dataset.go,true);
+  if(el.dataset.plan){var f=document.getElementById("frame");f.src="../plans/index.html?plan="+el.dataset.plan+(ctx.lang==="en"?"&lang=en":"");f.classList.add("on");return;}
+  var a=el.dataset.act;
+  if(a==="back")return retour();
+  if(a==="tv")return quitter();
+  if(a==="poster"){document.getElementById("big").classList.add("on");return;}
+}
+function focusables(){return Array.prototype.slice.call(document.querySelectorAll(".scr.on .f"));}
+function move(dx,dy){
+  var list=focusables(),a=document.activeElement;if(list.indexOf(a)<0){if(list[0])list[0].focus();return;}
+  var r=a.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,best=null,bd=1e9;
+  list.forEach(function(e){if(e===a)return;var q=e.getBoundingClientRect(),x=q.left+q.width/2,y=q.top+q.height/2,ddx=x-cx,ddy=y-cy;
+    if(dx&&Math.sign(ddx)!==dx)return;if(dy&&Math.sign(ddy)!==dy)return;
+    if(dx&&Math.abs(ddx)<4)return;if(dy&&Math.abs(ddy)<4)return;
+    var d=dx?Math.abs(ddx)+2*Math.abs(ddy):Math.abs(ddy)+2*Math.abs(ddx);if(d<bd){bd=d;best=e;}});
+  if(best)best.focus();
+}
+document.addEventListener("keydown",function(e){
+  var k=e.key,c=e.keyCode;log("touche key="+k+" keyCode="+c);
+  if(document.getElementById("frame").classList.contains("on")&&!(k==="Escape"||k==="Backspace"||k==="GoBack"||k==="BrowserBack"||c===4||c===8||c===27||c===461||c===10009))return;
+  if(k==="ArrowLeft"||c===37){move(-1,0);e.preventDefault();}
+  else if(k==="ArrowRight"||c===39){move(1,0);e.preventDefault();}
+  else if(k==="ArrowUp"||c===38){move(0,-1);e.preventDefault();}
+  else if(k==="ArrowDown"||c===40){move(0,1);e.preventDefault();}
+  else if(k==="Enter"||c===13||c===23||c===66){activer(document.activeElement);e.preventDefault();}
+  else if(k==="Escape"||k==="Backspace"||k==="GoBack"||k==="BrowserBack"||c===4||c===8||c===27||c===461||c===10009){retour();e.preventDefault();}
+},true);
+document.addEventListener("click",function(e){var el=e.target.closest(".f");if(el){el.focus();activer(el);}});
+// Retour de la web view Android qui passe par l'historique : on garde une entrée à consommer.
+history.pushState({csmart:1},"");
+addEventListener("popstate",function(){ if(sortie){history.back();return;} if(histo.length||document.querySelector(".big.on,.full.on")){retour();history.pushState({csmart:1},"");} else {quitter();} });
+// La page Plans (même origine) renvoie ses touches Retour ici.
+addEventListener("message",function(e){if(e.data==="csmart:back")closeFrame();});
+document.getElementById("frame").addEventListener("load",function(){try{var w=this.contentWindow;w.addEventListener("keydown",function(ev){var c=ev.keyCode;if(ev.key==="Escape"||ev.key==="Backspace"||ev.key==="GoBack"||c===4||c===8||c===27||c===461){ev.preventDefault();closeFrame();}},true);}catch(err){}});
+
+/* ---------- 8. Diagnostic ---------- */
+var D=document.getElementById("diag"),lines=[];
+function log(m){if(Q.get("diag")!=="1")return;lines.push(new Date().toLocaleTimeString("fr-FR")+"  "+m);lines=lines.slice(-4);render();}
+function render(){var p=[];Q.forEach(function(v,k){p.push(k+"="+(k==="sig"&&v?v.slice(0,8)+"…":v));});
+  D.textContent="couche="+couche+"  hors_séjour="+horsSejour+"  BetterSTR.close="+(!!(window.BetterSTR&&window.BetterSTR.close))+"  écran="+innerWidth+"×"+innerHeight+"\nparamètres : "+(p.join("  ")||"(aucun)")+"\n"+lines.join("\n");}
+if(Q.get("diag")==="1"){D.style.display="block";render();}
+function toast(m){log(m);}
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function cap(s){s=String(s||"");return s.charAt(0).toUpperCase()+s.slice(1);}
+
+show(horsSejour?"dispo":"home",false);
+setTimeout(function(){location.reload();},6*3600*1000);
+})();
+</script>
+</body>
+</html>
