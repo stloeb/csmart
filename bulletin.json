@@ -3,19 +3,19 @@
   "ecusson": "LA",
   "station": "LES ARCS",
   "soustitre": "Arc 1950 · Paradiski · Bulletin du domaine",
-  "maj": "2026-12-24T20:05:00",
-  "collecte": "2026-12-24T19:06:33.913Z",
+  "maj": "2026-12-25T00:41:00",
+  "collecte": "2026-12-24T23:41:05.932Z",
   "source": "Lumiplan",
   "hero": [
     {
       "k": "Temp. sommet",
-      "v": "-2°",
+      "v": "5°",
       "l": "GRAND COL · 3000 m",
       "c": ""
     },
     {
       "k": "Temp. station",
-      "v": "1°",
+      "v": "5°",
       "l": "ARC 2000 · 2000 m",
       "c": "n"
     },
@@ -92,11 +92,11 @@
     {
       "lieu": "GRAND COL",
       "alt": 3000,
-      "ciel": "Soleil",
-      "matin": -6,
-      "aprem": -2,
-      "vent": 18,
-      "dir": "NO",
+      "ciel": "Soleil voilé",
+      "matin": 1,
+      "aprem": 5,
+      "vent": 7,
+      "dir": "",
       "hauteur": 247,
       "qualite": "DOUCE",
       "neige24": null,
@@ -109,11 +109,11 @@
     {
       "lieu": "ARC 2000",
       "alt": 2000,
-      "ciel": "Soleil",
-      "matin": -3,
-      "aprem": 1,
-      "vent": 11,
-      "dir": "NO",
+      "ciel": "Soleil voilé",
+      "matin": 1,
+      "aprem": 5,
+      "vent": 7,
+      "dir": "",
       "hauteur": 101,
       "qualite": "DOUCE",
       "neige24": null,
@@ -126,10 +126,10 @@
     {
       "lieu": "ARC 1800",
       "alt": 1800,
-      "ciel": "Soleil",
-      "matin": -3,
-      "aprem": 5,
-      "vent": 13,
+      "ciel": "Soleil voilé",
+      "matin": 4,
+      "aprem": 8,
+      "vent": 7,
       "dir": "O",
       "hauteur": 49,
       "qualite": "DURE",
@@ -143,9 +143,9 @@
     {
       "lieu": "ARC 1600",
       "alt": 1600,
-      "ciel": "Soleil",
-      "matin": -3,
-      "aprem": 5,
+      "ciel": "Soleil voilé",
+      "matin": 4,
+      "aprem": 9,
       "vent": 4,
       "dir": "N",
       "hauteur": 48,
@@ -161,8 +161,8 @@
       "lieu": "BOURG ST MAURICE",
       "alt": 800,
       "ciel": "Soleil voilé",
-      "matin": 1,
-      "aprem": 4,
+      "matin": 4,
+      "aprem": 9,
       "vent": 4,
       "dir": "N",
       "hauteur": 0,
@@ -185,7 +185,7 @@
       "sections": [
         {
           "titre": "Remontées Mécaniques",
-          "ouv": 1,
+          "ouv": 0,
           "tot": 10,
           "items": [
             {
@@ -193,7 +193,7 @@
               "c": "",
               "nm": "FUNICULAIRE",
               "hr": "07:30–21:00",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "TSD",
@@ -416,7 +416,7 @@
       "sections": [
         {
           "titre": "Remontées Mécaniques",
-          "ouv": 2,
+          "ouv": 0,
           "tot": 10,
           "items": [
             {
@@ -424,7 +424,7 @@
               "c": "",
               "nm": "DAHU",
               "hr": "08:30–23:00",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "TC",
@@ -445,7 +445,7 @@
               "c": "",
               "nm": "VILLARDS",
               "hr": "09:00–20:30",
-              "e": "O",
+              "e": "P",
               "no": "Ski de nuit sur la piste des Minis"
             },
             {
@@ -512,7 +512,7 @@
               "c": "v",
               "nm": "Piste des Minis",
               "hr": "09:00–21:00",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
@@ -664,7 +664,7 @@
       "sections": [
         {
           "titre": "Remontées Mécaniques",
-          "ouv": 1,
+          "ouv": 0,
           "tot": 18,
           "items": [
             {
@@ -796,7 +796,7 @@
               "c": "",
               "nm": "CABRIOLET",
               "hr": "08:30–23:30",
-              "e": "O",
+              "e": "P",
               "no": "Fermeture de 21h00 à 21h30"
             },
             {
@@ -1088,7 +1088,7 @@
       "sections": [
         {
           "titre": "Pistes et activités",
-          "ouv": 3,
+          "ouv": 2,
           "tot": 17,
           "items": [
             {
@@ -1131,7 +1131,7 @@
               "c": "",
               "nm": "LUGE 1800",
               "hr": "13:30–21:00",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
