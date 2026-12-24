@@ -18,9 +18,9 @@
 <style>
 @font-face{font-family:"SG";font-weight:500;src:url(fonts/space-grotesk-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:"SG";font-weight:700;src:url(fonts/space-grotesk-latin-700-normal.woff2) format("woff2")}
-html,body{margin:0;height:100%;background:#0B171B;overflow:hidden}
+html,body{margin:0;width:100%;height:100%;background:#0B171B;overflow:hidden;position:fixed;inset:0}
 #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:#0B171B;color:#F3F6F5;font-family:Inter,Roboto,"Helvetica Neue",Arial,sans-serif;overflow:hidden}
-.scr{position:absolute;inset:0;box-sizing:border-box;padding:64px 96px 56px;display:none;flex-direction:column}
+.scr{position:absolute;inset:0;overflow:hidden;box-sizing:border-box;padding:64px 96px 56px;display:none;flex-direction:column}
 .scr.on{display:flex}
 .top{display:flex;justify-content:space-between;align-items:center;min-height:88px}
 .brand{display:flex;align-items:center;gap:20px}
@@ -223,6 +223,9 @@ var loc=ctx.lang==="en"?"en-GB":"fr-FR";
 var stage=document.getElementById("stage");
 function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform="scale("+s+")";stage.style.left=((innerWidth-1920*s)/2)+"px";stage.style.top=((innerHeight-1080*s)/2)+"px";}
 addEventListener("resize",fit);fit();
+/* Les web views TV font défiler la page vers l'élément qui prend le focus : on la ramène toujours en place. */
+function recaler(){ if(scrollX||scrollY) scrollTo(0,0); var e=document.scrollingElement; if(e){e.scrollTop=0;e.scrollLeft=0;} stage.scrollTop=0; stage.scrollLeft=0; document.querySelectorAll(".scr").forEach(function(x){x.scrollTop=0;x.scrollLeft=0;}); }
+addEventListener("scroll",recaler,true); document.addEventListener("focusin",function(){ requestAnimationFrame(recaler); });
 
 /* ---------- 4. Horloge ---------- */
 function tick(){var d=new Date();
@@ -294,7 +297,7 @@ function show(id,push){
   document.querySelectorAll(".scr").forEach(function(s){s.classList.remove("on");});
   var s=document.getElementById("s-"+id);s.classList.add("on");
   if(push&&cur)histo.push(cur);cur=id;
-  var f=s.querySelector(id==="home"?'[data-go="village"]':'.f:not([data-act="back"])')||s.querySelector(".f");if(f)f.focus();
+  var f=s.querySelector(id==="home"?'[data-go="village"]':'.f:not([data-act="back"])')||s.querySelector(".f");if(f)f.focus({preventScroll:true});
 }
 function retour(){
   if(document.getElementById("frame").classList.contains("on")){closeFrame();return;}
@@ -302,7 +305,7 @@ function retour(){
   if(histo.length){show(histo.pop(),false);return;}
   quitter();
 }
-function closeFrame(){var f=document.getElementById("frame");f.classList.remove("on");f.src="about:blank";stage.focus();var a=document.querySelector("#s-plans .f[data-plan]");if(a)a.focus();}
+function closeFrame(){var f=document.getElementById("frame");f.classList.remove("on");f.src="about:blank";stage.focus({preventScroll:true});var a=document.querySelector("#s-plans .f[data-plan]");if(a)a.focus({preventScroll:true});}
 function activer(el){
   if(!el)return;
   if(el.dataset.go)return show(el.dataset.go,true);
@@ -314,13 +317,13 @@ function activer(el){
 }
 function focusables(){return Array.prototype.slice.call(document.querySelectorAll(".scr.on .f"));}
 function move(dx,dy){
-  var list=focusables(),a=document.activeElement;if(list.indexOf(a)<0){if(list[0])list[0].focus();return;}
+  var list=focusables(),a=document.activeElement;if(list.indexOf(a)<0){if(list[0])list[0].focus({preventScroll:true});return;}
   var r=a.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,best=null,bd=1e9;
   list.forEach(function(e){if(e===a)return;var q=e.getBoundingClientRect(),x=q.left+q.width/2,y=q.top+q.height/2,ddx=x-cx,ddy=y-cy;
     if(dx&&Math.sign(ddx)!==dx)return;if(dy&&Math.sign(ddy)!==dy)return;
     if(dx&&Math.abs(ddx)<4)return;if(dy&&Math.abs(ddy)<4)return;
     var d=dx?Math.abs(ddx)+2*Math.abs(ddy):Math.abs(ddy)+2*Math.abs(ddx);if(d<bd){bd=d;best=e;}});
-  if(best)best.focus();
+  if(best)best.focus({preventScroll:true});
 }
 document.addEventListener("keydown",function(e){
   var k=e.key,c=e.keyCode;log("touche key="+k+" keyCode="+c);
@@ -332,7 +335,7 @@ document.addEventListener("keydown",function(e){
   else if(k==="Enter"||c===13||c===23||c===66){activer(document.activeElement);e.preventDefault();}
   else if(k==="Escape"||k==="Backspace"||k==="GoBack"||k==="BrowserBack"||c===4||c===8||c===27||c===461||c===10009){retour();e.preventDefault();}
 },true);
-document.addEventListener("click",function(e){var el=e.target.closest(".f");if(el){el.focus();activer(el);}});
+document.addEventListener("click",function(e){var el=e.target.closest(".f");if(el){el.focus({preventScroll:true});activer(el);}});
 // Retour de la web view Android qui passe par l'historique : on garde une entrée à consommer.
 history.pushState({csmart:1},"");
 addEventListener("popstate",function(){ if(sortie){history.back();return;} if(histo.length||document.querySelector(".big.on,.full.on")){retour();history.pushState({csmart:1},"");} else {quitter();} });
