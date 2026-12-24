@@ -50,7 +50,27 @@ svg.i{width:38px;height:38px;flex:none;fill:none;stroke:#2FD1A6;stroke-width:1.7
 .tile.tv svg.i{stroke:#F3F6F5}
 .foot{margin-top:auto;display:flex;justify-content:space-between;font-size:18px;color:#8FA6A1;padding-top:16px}
 .back{display:flex;align-items:center;gap:12px;font-size:22px;color:#C6D4D1;padding:10px 22px 10px 16px;border-radius:999px;background:#16292E}
-.grid{margin-top:30px;display:grid;gap:26px;flex:1;min-height:0}
+.grid{margin-top:30px;display:grid;gap:24px;align-items:start;align-content:start}
+.grid.fill{flex:1;min-height:0;align-items:stretch}
+.lbl{font-size:17px;color:#8FA6A1;text-transform:uppercase;letter-spacing:1.5px;font-weight:600}
+.light .lbl{color:#3E524E}
+.val{font:700 34px SG,sans-serif}
+.chk{display:flex;gap:14px;align-items:flex-start;font-size:22px;color:#D5E1DE;line-height:1.35}
+.chk i{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid #2FD1A6;margin-top:2px}
+.com{padding:22px 26px;gap:10px}
+.com h2{font-size:25px}
+.com .muted{font-size:18px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.bd{font-size:15px;font-weight:700;border-radius:999px;padding:4px 12px;background:#24414A;color:#C6D4D1}
+.bd.rs{background:#00785F;color:#fff}.bd.soon{background:#F2B25C;color:#0B171B}
+.cat{font-size:15px;color:#2FD1A6;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.qrbox{background:#fff;border-radius:18px;padding:18px;align-self:center}
+.qrbox canvas,.qrbox img{display:block;width:300px;height:300px;image-rendering:pixelated}
+.step{display:flex;gap:16px;align-items:center;font-size:22px;color:#1D2E2B}
+.step b{flex:none;width:40px;height:40px;border-radius:50%;background:#00785F;color:#fff;display:flex;align-items:center;justify-content:center;font:700 20px SG,sans-serif}
+.rsrow{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:16px 0;border-bottom:1px solid #24414A}
+.rsrow:last-child{border-bottom:0}
+.rsrow h3{margin:0;font-size:26px}.rsrow .muted{font-size:18px}
 .card{border-radius:22px;background:#16292E;border:2px solid #24414A;padding:30px 34px;display:flex;flex-direction:column;gap:16px;min-height:0;box-sizing:border-box}
 .card:focus{border-color:#fff}
 .card h2{margin:0;font-size:28px;font-weight:700}
@@ -98,8 +118,8 @@ svg.i{width:38px;height:38px;flex:none;fill:none;stroke:#2FD1A6;stroke-width:1.7
     <div class="row">
       <a class="tile f sej" tabindex="0" data-go="logement"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><div class="tt" data-t="t_log"></div></div><div class="td" data-t="d_log"></div></a>
       <a class="tile f sej" tabindex="0" data-go="residence"><div class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/></svg><div class="tt" data-t="t_res"></div></div><div class="td" data-t="d_res"></div></a>
-      <a class="tile f" tabindex="0" data-go="commerces"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9M4 9h16v11H4zM4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0M10 20v-5h4v5"/></svg><div class="tt" data-t="t_com"></div></div><div class="td" data-t="d_com"></div></a>
-      <a class="tile f" tabindex="0" data-go="room"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 17h18M5 17a7 7 0 0 1 14 0M12 8V6M10 6h4"/></svg><div class="tt" data-t="t_rs"></div></div><div class="td" data-t="d_rs"></div></a>
+      <a class="tile f" tabindex="0" data-go="commerces"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9M4 9h16v11H4zM4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0M10 20v-5h4v5"/></svg><div class="tt" data-t="t_com"></div></div><div class="td" id="td-com" data-t="d_com"></div></a>
+      <a class="tile f" tabindex="0" data-go="room"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 17h18M5 17a7 7 0 0 1 14 0M12 8V6M10 6h4"/></svg><div class="tt" data-t="t_rs"></div></div><div class="td" id="td-rs" data-t="d_rs"></div></a>
       <a class="tile tv f" tabindex="0" data-act="tv"><div class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="13" rx="2"/><path d="M8 21h8M10 9.5v5l4-2.5z"/></svg><div class="tt" data-t="t_tv"></div></div><div class="td" data-t="d_tv"></div></a>
     </div>
   </div>
@@ -129,17 +149,21 @@ svg.i{width:38px;height:38px;flex:none;fill:none;stroke:#2FD1A6;stroke-width:1.7
 <section class="scr" id="s-animations">
   <div class="top"><a class="back f" tabindex="0" data-act="back">‹ <span data-t="back"></span></a><div class="clock"><b class="hh"></b><span class="dd"></span></div></div>
   <h1 style="margin-top:24px" data-t="t_ani"></h1>
-  <div class="grid" style="grid-template-columns:1fr"><div class="card f" tabindex="0"><div class="poster"><img id="poster" alt=""></div><div class="muted" id="anim-none" style="display:none;font-size:28px;margin:auto;text-align:center" data-t="ani_none"></div></div></div>
+  <div class="grid fill" style="grid-template-columns:1fr"><div class="card f" tabindex="0"><div class="poster"><img id="poster" alt=""></div><div class="muted" id="anim-none" style="display:none;font-size:28px;margin:auto;text-align:center" data-t="ani_none"></div></div></div>
   <div class="foot"><span data-t="hint_back"></span><span>arc1950.com</span></div>
 </section>
 
 <section class="scr" id="s-logement">
   <div class="top"><a class="back f" tabindex="0" data-act="back">‹ <span data-t="back"></span></a><div class="clock"><b class="hh"></b><span class="dd"></span></div></div>
   <h1 style="margin-top:24px"><span data-t="t_log"></span><span class="tag" data-t="example"></span></h1>
-  <div class="grid" style="grid-template-columns:repeat(3,1fr)">
-    <div class="card light f" tabindex="0"><h2>Wi-Fi</h2><div class="muted" style="color:#3E524E" data-t="network"></div><div style="font-size:30px;font-weight:600">[…]</div><div class="muted" style="color:#3E524E" data-t="password"></div><div style="font-size:30px;font-weight:600">[…]</div></div>
-    <div class="card f" tabindex="0"><h2 data-t="checkout"></h2><div class="line" data-t="co1"></div><div class="line" data-t="co2"></div><div class="line" data-t="co3"></div></div>
-    <div class="card f" tabindex="0"><h2 data-t="manager"></h2><div class="muted" data-t="manager_note"></div><div style="margin-top:auto;font-size:20px;color:#F2B25C" data-t="urgent"></div></div>
+  <div class="grid" style="grid-template-columns:1fr 1fr 1.25fr">
+    <div class="card light f" tabindex="0"><h2>Wi-Fi</h2><div><div class="lbl" data-t="network"></div><div class="val">Arc1950-B204</div></div><div><div class="lbl" data-t="password"></div><div class="val">••••••••</div></div><div class="muted" style="color:#3E524E;font-size:18px" data-t="wifi_note"></div></div>
+    <div class="card f" tabindex="0"><h2 data-t="sejour"></h2><div><div class="lbl" data-t="arrivee"></div><div class="val" data-t="arr_v"></div></div><div><div class="lbl" data-t="depart"></div><div class="val" data-t="dep_v"></div></div><div class="muted" style="font-size:18px" data-t="sejour_note"></div></div>
+    <div class="card f" tabindex="0"><h2 data-t="checkout"></h2><div class="chk"><i></i><span data-t="co1"></span></div><div class="chk"><i></i><span data-t="co2"></span></div><div class="chk"><i></i><span data-t="co3"></span></div><div class="chk"><i></i><span data-t="co4"></span></div></div>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:24px">
+    <div class="card f" tabindex="0" style="flex-direction:row;align-items:center;justify-content:space-between"><div><h2 data-t="manager"></h2><div class="muted" style="margin-top:6px" data-t="manager_note"></div></div><span class="bd" data-t="via_app"></span></div>
+    <div class="card f" tabindex="0" style="flex-direction:row;align-items:center;justify-content:space-between"><div><h2 data-t="urg_t"></h2><div class="muted" style="margin-top:6px" data-t="urg_d"></div></div><span class="val" style="color:#F2B25C">112</span></div>
   </div>
   <div class="foot"><span data-t="hint_back"></span><span data-t="same_mobile"></span></div>
 </section>
@@ -147,33 +171,33 @@ svg.i{width:38px;height:38px;flex:none;fill:none;stroke:#2FD1A6;stroke-width:1.7
 <section class="scr" id="s-residence">
   <div class="top"><a class="back f" tabindex="0" data-act="back">‹ <span data-t="back"></span></a><div class="clock"><b class="hh"></b><span class="dd"></span></div></div>
   <h1 style="margin-top:24px"><span data-t="t_res"></span><span class="tag" data-t="example"></span></h1>
-  <div class="grid" style="grid-template-columns:repeat(4,1fr)">
-    <div class="card f" tabindex="0"><h2 data-t="r1"></h2><div class="muted" data-t="r1d"></div></div>
-    <div class="card f" tabindex="0"><h2 data-t="r2"></h2><div class="muted" data-t="r2d"></div></div>
-    <div class="card f" tabindex="0"><h2 data-t="r3"></h2><div class="muted" data-t="r3d"></div></div>
-    <div class="card f" tabindex="0"><h2 data-t="r4"></h2><div class="muted" data-t="r4d"></div></div>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="card f" tabindex="0"><h2 data-t="r1"></h2><div class="line" data-t="r1a"></div><div class="line" data-t="r1b"></div><div class="line" data-t="r1c"></div></div>
+    <div class="card f" tabindex="0"><h2 data-t="r2"></h2><div class="line" data-t="r2a"></div><div class="line" data-t="r2b"></div><div class="line" data-t="r2c"></div></div>
+    <div class="card f" tabindex="0"><h2 data-t="r3"></h2><div class="line" data-t="r3a"></div><div class="line" data-t="r3b"></div><div class="line" data-t="r3c"></div></div>
+    <div class="card f" tabindex="0"><h2 data-t="r5"></h2><div class="line" data-t="r5a"></div><div class="line" data-t="r5b"></div></div>
+    <div class="card f" tabindex="0"><h2 data-t="r4"></h2><div class="line" data-t="r4a"></div><div class="line" data-t="r4b"></div></div>
+    <div class="card light f" tabindex="0"><h2 data-t="r6"></h2><div class="muted" style="color:#3E524E" data-t="r6d"></div></div>
   </div>
   <div class="foot"><span data-t="hint_back"></span><span data-t="same_mobile"></span></div>
 </section>
 
 <section class="scr" id="s-commerces">
   <div class="top"><a class="back f" tabindex="0" data-act="back">‹ <span data-t="back"></span></a><div class="clock"><b class="hh"></b><span class="dd"></span></div></div>
-  <h1 style="margin-top:24px" data-t="t_com"></h1>
-  <div class="grid" style="grid-template-columns:repeat(3,1fr)">
-    <div class="card f" tabindex="0"><h2>Evolution 2</h2><div class="muted" data-t="c1"></div></div>
-    <div class="card f" tabindex="0"><h2>L'Arc doré</h2><div class="muted" data-t="c2"></div></div>
-    <div class="card f" tabindex="0"><h2>2134</h2><div class="muted" data-t="c3"></div></div>
-  </div>
-  <div class="foot"><span data-t="hint_back"></span><span data-t="com_all"></span></div>
+  <div style="display:flex;align-items:baseline;gap:24px;margin-top:24px"><h1 data-t="t_com"></h1><span class="muted" id="com-n"></span></div>
+  <div class="grid" id="com-grid" style="grid-template-columns:repeat(4,1fr);gap:20px"></div>
+  <div class="foot"><span data-t="hint_back"></span><span id="com-src"></span></div>
 </section>
 
 <section class="scr" id="s-room">
   <div class="top"><a class="back f" tabindex="0" data-act="back">‹ <span data-t="back"></span></a><div class="clock"><b class="hh"></b><span class="dd"></span></div></div>
   <h1 style="margin-top:24px" data-t="t_rs"></h1>
-  <div class="grid" style="grid-template-columns:1fr 1fr 1fr">
-    <div class="card f" tabindex="0"><h2>L'Arc doré</h2><div class="muted" data-t="rs1"></div></div>
-    <div class="card f" tabindex="0"><h2>2134</h2><div class="muted" data-t="rs2"></div></div>
-    <div class="card light f" tabindex="0"><h2 data-t="rs_how"></h2><div class="muted" style="color:#3E524E" data-t="rs_how_d"></div></div>
+  <div class="grid" style="grid-template-columns:1.3fr 1fr">
+    <div class="card f" tabindex="0"><h2 data-t="rs_who"></h2><div id="rs-list"></div></div>
+    <div class="card light f" tabindex="0" style="flex-direction:row;gap:30px;align-items:center">
+      <div class="qrbox"><div id="rs-qr"></div></div>
+      <div style="display:flex;flex-direction:column;gap:18px"><h2 data-t="rs_scan"></h2><div class="step"><b>1</b><span data-t="rs_s1"></span></div><div class="step"><b>2</b><span data-t="rs_s2"></span></div><div class="step"><b>3</b><span data-t="rs_s3"></span></div><div class="muted" style="color:#3E524E;font-size:18px" id="rs-url"></div></div>
+    </div>
   </div>
   <div class="foot"><span data-t="hint_back"></span><span data-t="rs_pay"></span></div>
 </section>
@@ -182,6 +206,7 @@ svg.i{width:38px;height:38px;flex:none;fill:none;stroke:#2FD1A6;stroke-width:1.7
 <div id="diag"></div>
 </div>
 
+<script src="qrcode.js"></script>
 <script>
 (function(){
 "use strict";
@@ -209,20 +234,20 @@ var T={fr:{g_vil:"Le village",g_sej:"Mon séjour et les services",t_dom:"Domaine
 t_log:"Mon logement",d_log:"Wi-Fi, départ, gestionnaire",t_res:"Ma résidence",d_res:"Accès, local à skis, déchets",t_com:"Commerces",d_com:"École de ski, restaurants",t_rs:"Room service",d_rs:"Livré à votre porte",t_tv:"Regarder la TV",d_tv:"Chaînes et applications",
 hint:"Flèches pour choisir · OK pour ouvrir · Retour pour revenir",back:"Retour",hint_back:"Retour : touche Retour de la télécommande",example:"exemple",same_mobile:"Les mêmes informations dans CSMART Mobile",
 cond:"Conditions",soir:"Ouvert en soirée",nav_t:"Depuis Arc 1950",nav_d:"Direction Arc 1600 et funiculaire",funi:"Funiculaire",funi_d:"Arc 1600 ↔ Bourg-Saint-Maurice, gare SNCF",ani_none:"Le programme de la semaine n'est pas encore publié.",
-network:"Réseau",password:"Mot de passe",checkout:"Votre départ",co1:"Lave-vaisselle lancé, poubelles au local",co2:"Casier à skis vidé",co3:"Clés selon les consignes du gestionnaire",manager:"Votre gestionnaire",manager_note:"Écrivez-lui depuis CSMART Mobile.",urgent:"Urgence : 112",
-r1:"Accès",r1d:"Porte d'entrée, ascenseur, parking : renseignés par le gestionnaire.",r2:"Local à skis",r2d:"Emplacement et casier du logement.",r3:"Déchets",r3d:"Local poubelles et tri sélectif.",r4:"Contacts",r4d:"Accueil, gardien, urgences de la résidence.",
-c1:"École de ski et d'aventure · Arc 1950",c2:"Restaurant · cuisine savoyarde",c3:"Sushis · à emporter et livraison",com_all:"Tous les commerces dans CSMART Mobile",
-rs1:"Cuisine savoyarde · livraison au logement",rs2:"Sushis · livraison au logement",rs_how:"Comment commander",rs_how_d:"Ouvrez CSMART Mobile, rubrique Room service : carte, paiement en ligne et livraison à votre porte.",rs_pay:"Paiement sécurisé dans CSMART Mobile",
+network:"Réseau",password:"Mot de passe",wifi_note:"Le mot de passe s'affiche pendant votre séjour.",sejour:"Votre séjour",arrivee:"Arrivée",depart:"Départ",arr_v:"sam. · dès 17:00",dep_v:"sam. · avant 10:00",sejour_note:"Heures fixées par votre gestionnaire.",checkout:"Avant de partir",co1:"Lave-vaisselle lancé, vaisselle rangée",co2:"Poubelles déposées au local",co3:"Casier à skis vidé",co4:"Clés rendues selon les consignes",manager:"Votre gestionnaire",manager_note:"Une question, un souci : écrivez-lui depuis CSMART Mobile.",via_app:"CSMART Mobile",urg_t:"Urgences",urg_d:"Secours en montagne, pompiers, SAMU",
+r1:"Accès",r1a:"Porte d'entrée : badge du logement",r1b:"Ascenseur jusqu'au 4e étage",r1c:"Parking couvert, niveau -1",r2:"Local à skis",r2a:"Rez-de-chaussée, côté pistes",r2b:"Casier au numéro du logement",r2c:"Chauffe-chaussures en libre-service",r3:"Déchets",r3a:"Local poubelles près de l'entrée",r3b:"Tri : verre, emballages, ordures",r3c:"Encombrants : demandez à l'accueil",r5:"Buanderie",r5a:"Lave-linge et sèche-linge",r5b:"Paiement dans CSMART Mobile",r4:"Contacts",r4a:"Accueil : horaires dans CSMART Mobile",r4b:"Urgence dans la résidence : 112",r6:"Ce que vous verrez ici",r6d:"Chaque résidence renseigne ses propres consignes dans CSMART. Cet écran les reprend pour le bâtiment de votre logement.",
+com_n:"commerces à Arc 1950",com_src:"Fiches CSMART",com_ex:"Aperçu : la liste complète arrive de CSMART",b_rs:"Livre au logement",b_soon:"Bientôt",b_book:"Réservation",
+rs_who:"Ils livrent à votre porte",rs_none:"Les premiers restaurants rejoignent le room service cet hiver.",rs_scan:"Scannez pour commander",rs_s1:"Choisissez un restaurant et vos plats",rs_s2:"Payez en ligne, en toute sécurité",rs_s3:"Recevez votre commande au logement",rs_pay:"Paiement sécurisé dans CSMART Mobile",
 hello:"Bienvenue à Arc 1950",kick_s:"Votre séjour",kick_d:"Logement en préparation",lead_d:"Les informations de votre séjour s'afficheront à votre arrivée.",where:"Arc 1950 · Le Village",
 in:"dans",min:"min",none:"Plus de navette aujourd'hui",snow:"Neige au sommet",fresh:"Neige fraîche",next:"Prochaine navette",aval:"Avalanche",temp:"Arc 2000",ani_week:"Programme de la semaine",ani_wait:"Programme à venir"},
 en:{g_vil:"The village",g_sej:"My stay and services",t_dom:"Slopes and weather",t_nav:"Shuttles",t_ani:"Events",pl_ski:"Ski map",pl_ski_d:"Guided tour of the ski area",pl_vil:"Village map",pl_vil_d:"Arc 1950 on foot",
 t_log:"My apartment",d_log:"Wi-Fi, check-out, host",t_res:"My residence",d_res:"Access, ski room, rubbish",t_com:"Shops",d_com:"Ski school, restaurants",t_rs:"Room service",d_rs:"Delivered to your door",t_tv:"Watch TV",d_tv:"Channels and apps",
 hint:"Arrows to choose · OK to open · Back to return",back:"Back",hint_back:"Back: Back key on the remote",example:"sample",same_mobile:"Same information in CSMART Mobile",
 cond:"Conditions",soir:"Open in the evening",nav_t:"From Arc 1950",nav_d:"To Arc 1600 and the funicular",funi:"Funicular",funi_d:"Arc 1600 ↔ Bourg-Saint-Maurice station",ani_none:"This week's programme is not published yet.",
-network:"Network",password:"Password",checkout:"Check-out",co1:"Dishwasher on, rubbish to the bin room",co2:"Ski locker emptied",co3:"Keys as your host explains",manager:"Your host",manager_note:"Message them from CSMART Mobile.",urgent:"Emergency: 112",
-r1:"Access",r1d:"Entrance, lift, parking: provided by your host.",r2:"Ski room",r2d:"Location and locker of the apartment.",r3:"Rubbish",r3d:"Bin room and recycling.",r4:"Contacts",r4d:"Reception, caretaker, residence emergencies.",
-c1:"Ski and adventure school · Arc 1950",c2:"Restaurant · Savoyard food",c3:"Sushi · takeaway and delivery",com_all:"All shops in CSMART Mobile",
-rs1:"Savoyard food · delivered to your apartment",rs2:"Sushi · delivered to your apartment",rs_how:"How to order",rs_how_d:"Open CSMART Mobile, Room service: menu, online payment and delivery to your door.",rs_pay:"Secure payment in CSMART Mobile",
+network:"Network",password:"Password",wifi_note:"The password shows during your stay.",sejour:"Your stay",arrivee:"Check-in",depart:"Check-out",arr_v:"Sat · from 5 pm",dep_v:"Sat · by 10 am",sejour_note:"Times set by your host.",checkout:"Before you leave",co1:"Dishwasher on, dishes put away",co2:"Rubbish taken to the bin room",co3:"Ski locker emptied",co4:"Keys returned as explained",manager:"Your host",manager_note:"A question or a problem: message them from CSMART Mobile.",via_app:"CSMART Mobile",urg_t:"Emergencies",urg_d:"Mountain rescue, fire brigade, ambulance",
+r1:"Access",r1a:"Entrance: apartment badge",r1b:"Lift up to the 4th floor",r1c:"Covered car park, level -1",r2:"Ski room",r2a:"Ground floor, slope side",r2b:"Locker with your apartment number",r2c:"Boot warmers for everyone",r3:"Rubbish",r3a:"Bin room near the entrance",r3b:"Sorting: glass, packaging, general",r3c:"Bulky items: ask reception",r5:"Laundry",r5a:"Washers and dryers",r5b:"Pay in CSMART Mobile",r4:"Contacts",r4a:"Reception: hours in CSMART Mobile",r4b:"Emergency in the residence: 112",r6:"What you will see here",r6d:"Each residence enters its own instructions in CSMART. This screen shows them for your apartment's building.",
+com_n:"shops in Arc 1950",com_src:"CSMART listings",com_ex:"Preview: the full list comes from CSMART",b_rs:"Delivers to you",b_soon:"Soon",b_book:"Booking",
+rs_who:"They deliver to your door",rs_none:"The first restaurants join room service this winter.",rs_scan:"Scan to order",rs_s1:"Pick a restaurant and your dishes",rs_s2:"Pay online, securely",rs_s3:"Get it delivered to your apartment",rs_pay:"Secure payment in CSMART Mobile",
 hello:"Welcome to Arc 1950",kick_s:"Your stay",kick_d:"Getting ready for you",lead_d:"Your stay details will appear when you arrive.",where:"Arc 1950 · The Village",
 in:"in",min:"min",none:"No more shuttles today",snow:"Snow at the top",fresh:"Fresh snow",next:"Next shuttle",aval:"Avalanche",temp:"Arc 2000",ani_week:"This week's programme",ani_wait:"Programme coming soon"}};
 var L=T[lang],loc=lang==="en"?"en-GB":"fr-FR";
@@ -293,6 +318,36 @@ get("../animations/programme.json").then(function(p){var v=(p.visuels||[])[0];
   if(vieux){$("poster").parentNode.style.display="none";$("anim-none").style.display="block";$("td-ani").textContent=L.ani_wait;log("programme trop ancien : "+p.maj);return;}
   $("poster").src="../animations/"+v.fichier+"?v="+(v.v||"");$("td-ani").textContent=L.ani_week;
 }).catch(function(e){$("td-ani").textContent=L.ani_wait;log("animations : "+e.message);});
+
+/* 5b. Commerces (fiches CSMART) et room service */
+var CAT={restaurant:["Restaurant","Restaurant"],bar:["Bar","Bar"],activite:["Activité","Activity"],commerce:["Commerce","Shop"],sante:["Santé","Health"],service:["Service","Service"]};
+var COM_EX=[
+ {nom:"Evolution 2",categorie:"activite",description:{fr:"École de ski et bureau des guides : cours collectifs et particuliers, hors-piste encadré, activités de montagne.",en:"Ski school and mountain guides: group and private lessons, guided off-piste, mountain activities."},reservation:true},
+ {nom:"L'Arc doré",categorie:"restaurant",description:{fr:"Restaurant au cœur du village.",en:"Restaurant in the heart of the village."},room_service:"bientot"},
+ {nom:"2134",categorie:"restaurant",description:{fr:"Sushis à emporter et en livraison.",en:"Sushi to take away and delivered."},room_service:"bientot"},
+ {nom:"La Table des Lys",categorie:"restaurant",description:{fr:"",en:""}},
+ {nom:"Le Perce-Neige",categorie:"restaurant",description:{fr:"",en:""}},
+ {nom:"Méli's Snack",categorie:"restaurant",description:{fr:"",en:""}}];
+function carteCom(c){var cat=CAT[c.categorie]||[c.categorie||"",c.categorie||""],d=c.description?(c.description[lang]||c.description.fr||""):"",b="";
+  if(c.room_service===true)b+='<span class="bd rs">'+L.b_rs+'</span>';else if(c.room_service)b+='<span class="bd soon">'+L.b_rs+' · '+L.b_soon+'</span>';
+  if(c.reservation)b+='<span class="bd">'+L.b_book+'</span>';
+  return '<div class="card com f" tabindex="0"><div class="cat">'+esc(lang==="en"?cat[1]:cat[0])+'</div><h2>'+esc(c.nom)+'</h2>'+(d?'<div class="muted">'+esc(d)+'</div>':'')+(b?'<div class="badges">'+b+'</div>':'')+'</div>';}
+function poserCommerces(liste,reel){
+  liste=liste.slice().sort(function(a,b){return (b.room_service===true)-(a.room_service===true)||String(a.nom).localeCompare(b.nom,"fr");});
+  $("com-grid").innerHTML=liste.slice(0,12).map(carteCom).join("");
+  $("com-n").textContent=reel?liste.length+" "+L.com_n:L.com_ex;
+  $("com-src").textContent=L.com_src;
+  var rs=liste.filter(function(c){return c.room_service;});
+  $("rs-list").innerHTML=rs.length?rs.map(function(c){var d=c.description?(c.description[lang]||c.description.fr||""):"";
+    return '<div class="rsrow"><div><h3>'+esc(c.nom)+'</h3>'+(d?'<div class="muted">'+esc(d)+'</div>':'')+'</div>'+(c.room_service===true?'<span class="bd rs">'+L.b_rs+'</span>':'<span class="bd soon">'+L.b_soon+'</span>')+'</div>';}).join(""):'<div class="muted">'+L.rs_none+'</div>';
+  if(!rs.length||rs.every(function(c){return c.room_service!==true;}))$("rs-list").innerHTML+='<div class="muted" style="margin-top:14px;font-size:18px">'+L.rs_none+'</div>';
+  $("td-com").textContent=reel?liste.length+" "+L.com_n:L.d_com;
+  var nrs=rs.filter(function(c){return c.room_service===true;}).length;$("td-rs").textContent=nrs?nrs+" · "+L.d_rs:L.d_rs;
+}
+get("../commerces/arc1950.json").then(function(j){poserCommerces(j.commerces||[],true);}).catch(function(e){log("commerces : exemple ("+e.message+")");poserCommerces(COM_EX,false);});
+var RS_URL=q("rs")||"https://csmart.casamast.com";
+try{var qr=qrcode(0,"M");qr.addData(RS_URL);qr.make();$("rs-qr").innerHTML=qr.createImgTag(8,0);}catch(e){log("QR : "+e.message);}
+$("rs-url").textContent=RS_URL.replace(/^https?:\/\//,"");
 
 /* 6. Navigation à la télécommande */
 var cur=null,histo=[];
