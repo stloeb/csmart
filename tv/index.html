@@ -62,8 +62,9 @@ h1{margin:0;font:700 80px/1.05 SG,sans-serif;letter-spacing:-1.5px}
 .muted{color:#A9BCB8;font-size:21px;line-height:1.4}
 .big{position:absolute;inset:0;background:#0B171B;display:none;align-items:center;justify-content:center;z-index:5}
 .big.on{display:flex}.big img{max-width:1900px;max-height:1060px}
-iframe.full{position:absolute;inset:0;width:1920px;height:1080px;border:0;display:none;z-index:5;background:#0B171B}
-iframe.full.on{display:block}
+.full{position:absolute;inset:0;width:1920px;height:1080px;display:none;z-index:5;background:#0B171B}
+.full.on{display:block}.full img{width:1920px;height:1080px;object-fit:contain}
+#plancap{position:absolute;right:32px;top:24px;padding:8px 16px;border-radius:999px;background:rgba(11,23,27,.7);font-size:24px;color:#fff;text-shadow:0 2px 6px #000}
 .tag{display:inline-block;font-size:18px;color:#0B171B;background:#F2B25C;border-radius:8px;padding:4px 10px;font-weight:700;margin-left:14px;vertical-align:middle}
 #diag{position:absolute;left:0;right:0;top:0;background:rgba(0,0,0,.82);color:#9FF2D9;font:18px/1.45 monospace;padding:10px 24px;z-index:9;display:none;white-space:pre-wrap}
 </style>
@@ -174,7 +175,7 @@ iframe.full.on{display:block}
 </section>
 
 <div class="big" id="big"><img id="bigimg" alt=""></div>
-<iframe class="full" id="frame" title="Plan"></iframe>
+<div class="full" id="frame"><img id="planimg" alt=""><div id="plancap"></div></div>
 <div id="diag"></div>
 </div>
 
@@ -283,6 +284,7 @@ get("../navettes/horaires.json").then(function(h){
 }).catch(function(e){log("navettes : "+e.message);});
 
 get("../animations/programme.json").then(function(p){var v=(p.visuels||[])[0];if(!v)return;
+  if(p.maj&&(Date.now()-Date.parse(p.maj))>6*86400000){document.querySelector('[data-act="poster"]').style.display="none";log("programme trop ancien : "+p.maj);return;}
   var u="../animations/"+v.fichier+"?v="+(v.v||"");document.getElementById("poster").src=u;document.getElementById("bigimg").src=u;
 }).catch(function(e){log("animations : "+e.message);});
 
@@ -305,11 +307,16 @@ function retour(){
   if(histo.length){show(histo.pop(),false);return;}
   quitter();
 }
-function closeFrame(){var f=document.getElementById("frame");f.classList.remove("on");f.src="about:blank";stage.focus({preventScroll:true});var a=document.querySelector("#s-plans .f[data-plan]");if(a)a.focus({preventScroll:true});}
+var PLANS={ski:6,pieton:5},plan=null,planI=1,planT=null;
+function montrerPlan(){var n=PLANS[plan];document.getElementById("planimg").src="../medias/jpg/plans-"+plan+"-"+planI+".jpg";
+  document.getElementById("plancap").textContent=planI+" / "+n+"  ·  ◀ ▶  ·  "+L.back;}
+function ouvrirPlan(k){plan=k;planI=1;montrerPlan();document.getElementById("frame").classList.add("on");clearInterval(planT);
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches)planT=setInterval(function(){planI=planI%PLANS[plan]+1;montrerPlan();},12000);}
+function closeFrame(){var f=document.getElementById("frame");f.classList.remove("on");clearInterval(planT);stage.focus({preventScroll:true});var a=document.querySelector("#s-plans .f[data-plan]");if(a)a.focus({preventScroll:true});}
 function activer(el){
   if(!el)return;
   if(el.dataset.go)return show(el.dataset.go,true);
-  if(el.dataset.plan){var f=document.getElementById("frame");f.src="../plans/index.html?plan="+el.dataset.plan+(ctx.lang==="en"?"&lang=en":"");f.classList.add("on");return;}
+  if(el.dataset.plan){ouvrirPlan(el.dataset.plan);return;}
   var a=el.dataset.act;
   if(a==="back")return retour();
   if(a==="tv")return quitter();
@@ -327,7 +334,9 @@ function move(dx,dy){
 }
 document.addEventListener("keydown",function(e){
   var k=e.key,c=e.keyCode;log("touche key="+k+" keyCode="+c);
-  if(document.getElementById("frame").classList.contains("on")&&!(k==="Escape"||k==="Backspace"||k==="GoBack"||k==="BrowserBack"||c===4||c===8||c===27||c===461||c===10009))return;
+  if(document.getElementById("frame").classList.contains("on")&&!(k==="Escape"||k==="Backspace"||k==="GoBack"||k==="BrowserBack"||c===4||c===8||c===27||c===461||c===10009)){
+    var n=PLANS[plan]; if(k==="ArrowRight"||c===39){planI=planI%n+1;montrerPlan();} else if(k==="ArrowLeft"||c===37){planI=(planI+n-2)%n+1;montrerPlan();}
+    clearInterval(planT); e.preventDefault(); return;}
   if(k==="ArrowLeft"||c===37){move(-1,0);e.preventDefault();}
   else if(k==="ArrowRight"||c===39){move(1,0);e.preventDefault();}
   else if(k==="ArrowUp"||c===38){move(0,-1);e.preventDefault();}
@@ -339,9 +348,6 @@ document.addEventListener("click",function(e){var el=e.target.closest(".f");if(e
 // Retour de la web view Android qui passe par l'historique : on garde une entrée à consommer.
 history.pushState({csmart:1},"");
 addEventListener("popstate",function(){ if(sortie){history.back();return;} if(histo.length||document.querySelector(".big.on,.full.on")){retour();history.pushState({csmart:1},"");} else {quitter();} });
-// La page Plans (même origine) renvoie ses touches Retour ici.
-addEventListener("message",function(e){if(e.data==="csmart:back")closeFrame();});
-document.getElementById("frame").addEventListener("load",function(){try{var w=this.contentWindow;w.addEventListener("keydown",function(ev){var c=ev.keyCode;if(ev.key==="Escape"||ev.key==="Backspace"||ev.key==="GoBack"||c===4||c===8||c===27||c===461){ev.preventDefault();closeFrame();}},true);}catch(err){}});
 
 /* ---------- 8. Diagnostic ---------- */
 var D=document.getElementById("diag"),lines=[];
