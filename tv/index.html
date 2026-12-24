@@ -222,7 +222,9 @@ var loc=ctx.lang==="en"?"en-GB":"fr-FR";
 
 /* ---------- 3. Mise à l'échelle 1920×1080 ---------- */
 var stage=document.getElementById("stage");
-function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform="scale("+s+")";stage.style.left=((innerWidth-1920*s)/2)+"px";stage.style.top=((innerHeight-1080*s)/2)+"px";}
+// Marge de sécurité : beaucoup de téléviseurs rognent les bords de l'image (surbalayage). ?marge=0 pour la retirer.
+var MARGE=Q.has("marge")?(+Q.get("marge")||0)/100:(couche==="web"?0:0.05);
+function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080)*(1-2*MARGE);stage.style.transform="scale("+s+")";stage.style.left=((innerWidth-1920*s)/2)+"px";stage.style.top=((innerHeight-1080*s)/2)+"px";}
 addEventListener("resize",fit);fit();
 /* Les web views TV font défiler la page vers l'élément qui prend le focus : on la ramène toujours en place. */
 function recaler(){ if(scrollX||scrollY) scrollTo(0,0); var e=document.scrollingElement; if(e){e.scrollTop=0;e.scrollLeft=0;} stage.scrollTop=0; stage.scrollLeft=0; document.querySelectorAll(".scr").forEach(function(x){x.scrollTop=0;x.scrollLeft=0;}); }
@@ -284,7 +286,7 @@ get("../navettes/horaires.json").then(function(h){
 }).catch(function(e){log("navettes : "+e.message);});
 
 get("../animations/programme.json").then(function(p){var v=(p.visuels||[])[0];if(!v)return;
-  if(p.maj&&(Date.now()-Date.parse(p.maj))>6*86400000){document.querySelector('[data-act="poster"]').style.display="none";log("programme trop ancien : "+p.maj);return;}
+  if(p.maj&&(Date.now()-Date.parse(p.maj))>6*86400000){document.querySelector('[data-act="poster"]').style.display="none";document.querySelector('#s-village .grid3').style.gridTemplateColumns="1.1fr 1fr";log("programme trop ancien : "+p.maj);return;}
   var u="../animations/"+v.fichier+"?v="+(v.v||"");document.getElementById("poster").src=u;document.getElementById("bigimg").src=u;
 }).catch(function(e){log("animations : "+e.message);});
 
