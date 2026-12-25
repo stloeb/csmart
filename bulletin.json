@@ -3,19 +3,19 @@
   "ecusson": "LA",
   "station": "LES ARCS",
   "soustitre": "Arc 1950 · Paradiski · Bulletin du domaine",
-  "maj": "2026-12-25T19:37:00",
-  "collecte": "2026-12-25T18:38:17.141Z",
+  "maj": "2026-12-26T00:20:00",
+  "collecte": "2026-12-25T23:20:21.574Z",
   "source": "Lumiplan",
   "hero": [
     {
       "k": "Temp. sommet",
-      "v": "2°",
+      "v": "10°",
       "l": "GRAND COL · 3000 m",
       "c": ""
     },
     {
       "k": "Temp. station",
-      "v": "4°",
+      "v": "10°",
       "l": "ARC 2000 · 2000 m",
       "c": "n"
     },
@@ -93,10 +93,10 @@
       "lieu": "GRAND COL",
       "alt": 3000,
       "ciel": "Soleil",
-      "matin": -4,
-      "aprem": 2,
+      "matin": 3,
+      "aprem": 10,
       "vent": 7,
-      "dir": "",
+      "dir": "E",
       "hauteur": 247,
       "qualite": "DOUCE",
       "neige24": null,
@@ -110,10 +110,10 @@
       "lieu": "ARC 2000",
       "alt": 2000,
       "ciel": "Soleil",
-      "matin": -1,
-      "aprem": 4,
+      "matin": 3,
+      "aprem": 10,
       "vent": 7,
-      "dir": "",
+      "dir": "E",
       "hauteur": 101,
       "qualite": "DOUCE",
       "neige24": null,
@@ -127,10 +127,10 @@
       "lieu": "ARC 1800",
       "alt": 1800,
       "ciel": "Soleil",
-      "matin": -1,
-      "aprem": 5,
-      "vent": 7,
-      "dir": "O",
+      "matin": 9,
+      "aprem": 10,
+      "vent": 5,
+      "dir": "SE",
       "hauteur": 49,
       "qualite": "DURE",
       "neige24": null,
@@ -144,8 +144,8 @@
       "lieu": "ARC 1600",
       "alt": 1600,
       "ciel": "Soleil",
-      "matin": 0,
-      "aprem": 6,
+      "matin": 3,
+      "aprem": 10,
       "vent": 4,
       "dir": "N",
       "hauteur": 48,
@@ -160,9 +160,9 @@
     {
       "lieu": "BOURG ST MAURICE",
       "alt": 800,
-      "ciel": "Soleil voilé",
-      "matin": 4,
-      "aprem": 9,
+      "ciel": "Soleil",
+      "matin": 3,
+      "aprem": 10,
       "vent": 4,
       "dir": "N",
       "hauteur": 0,
@@ -185,7 +185,7 @@
       "sections": [
         {
           "titre": "Remontées Mécaniques",
-          "ouv": 1,
+          "ouv": 0,
           "tot": 10,
           "items": [
             {
@@ -193,7 +193,7 @@
               "c": "",
               "nm": "FUNICULAIRE",
               "hr": "07:30–23:15",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "TSD",
@@ -416,7 +416,7 @@
       "sections": [
         {
           "titre": "Remontées Mécaniques",
-          "ouv": 1,
+          "ouv": 0,
           "tot": 10,
           "items": [
             {
@@ -424,7 +424,7 @@
               "c": "",
               "nm": "DAHU",
               "hr": "08:30–23:00",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "TC",
@@ -512,7 +512,7 @@
               "c": "v",
               "nm": "Piste des Minis",
               "hr": "09:00–20:00",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
@@ -664,7 +664,7 @@
       "sections": [
         {
           "titre": "Remontées Mécaniques",
-          "ouv": 1,
+          "ouv": 0,
           "tot": 18,
           "items": [
             {
@@ -796,7 +796,7 @@
               "c": "",
               "nm": "CABRIOLET",
               "hr": "08:30–23:30",
-              "e": "O",
+              "e": "P",
               "no": "Fermeture de 21h00 à 21h30"
             },
             {
@@ -1088,7 +1088,7 @@
       "sections": [
         {
           "titre": "Pistes et activités",
-          "ouv": 3,
+          "ouv": 2,
           "tot": 17,
           "items": [
             {
@@ -1131,7 +1131,7 @@
               "c": "",
               "nm": "LUGE 1800",
               "hr": "13:30–20:00",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
