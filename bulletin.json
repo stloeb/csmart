@@ -3,8 +3,8 @@
   "ecusson": "LA",
   "station": "LES ARCS",
   "soustitre": "Arc 1950 · Paradiski · Bulletin du domaine",
-  "maj": "2026-12-26T17:57:00",
-  "collecte": "2026-12-26T16:57:20.238Z",
+  "maj": "2026-12-26T21:42:00",
+  "collecte": "2026-12-26T20:44:13.341Z",
   "source": "Lumiplan",
   "hero": [
     {
@@ -95,8 +95,8 @@
       "ciel": "Soleil",
       "matin": -5,
       "aprem": 2,
-      "vent": 7,
-      "dir": "E",
+      "vent": 4,
+      "dir": "N",
       "hauteur": 238,
       "qualite": "DOUCE",
       "neige24": null,
@@ -112,8 +112,8 @@
       "ciel": "Soleil",
       "matin": -2,
       "aprem": 8,
-      "vent": 7,
-      "dir": "E",
+      "vent": 4,
+      "dir": "N",
       "hauteur": 97,
       "qualite": "DOUCE",
       "neige24": null,
@@ -129,8 +129,8 @@
       "ciel": "Soleil",
       "matin": 0,
       "aprem": 8,
-      "vent": 5,
-      "dir": "SE",
+      "vent": 4,
+      "dir": "E",
       "hauteur": 49,
       "qualite": "DURE",
       "neige24": null,
@@ -162,7 +162,7 @@
       "alt": 800,
       "ciel": "Soleil",
       "matin": 3,
-      "aprem": 10,
+      "aprem": 5,
       "vent": 4,
       "dir": "N",
       "hauteur": 0,
@@ -415,7 +415,7 @@
       "sections": [
         {
           "titre": "Remontées Mécaniques",
-          "ouv": 3,
+          "ouv": 1,
           "tot": 10,
           "items": [
             {
@@ -444,7 +444,7 @@
               "c": "",
               "nm": "VILLARDS",
               "hr": "09:00–19:30",
-              "e": "O",
+              "e": "P",
               "no": "Ski de nuit sur la piste des Minis"
             },
             {
@@ -490,7 +490,7 @@
               "c": "",
               "nm": "1ers VIRAGES 1800",
               "hr": "09:00–19:30",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
@@ -511,7 +511,7 @@
               "c": "v",
               "nm": "Piste des Minis",
               "hr": "09:00–20:00",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
@@ -1087,7 +1087,7 @@
       "sections": [
         {
           "titre": "Pistes et activités",
-          "ouv": 3,
+          "ouv": 2,
           "tot": 17,
           "items": [
             {
@@ -1130,7 +1130,7 @@
               "c": "",
               "nm": "LUGE 1800",
               "hr": "13:30–20:00",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "",
@@ -1502,7 +1502,7 @@
       "sections": [
         {
           "titre": "Remontées Mécaniques",
-          "ouv": 1,
+          "ouv": 0,
           "tot": 10,
           "items": [
             {
@@ -1510,7 +1510,7 @@
               "c": "",
               "nm": "TELEVILLAGE",
               "hr": "08:30–19:30",
-              "e": "O"
+              "e": "P"
             },
             {
               "ty": "TC",
