@@ -2,12 +2,12 @@
   "semaine": null,
   "debut": null,
   "fin": null,
-  "source": "ASL d'Arc 1950, programme envoyé le 28 décembre 2026",
-  "maj": "2026-12-28T12:18:22+00:00",
+  "source": "ASL d'Arc 1950, programme du 2027-01-03 au 2027-01-08",
+  "maj": "2026-12-30T11:12:09+00:00",
   "visuels": [
     {
-      "fichier": "img/programme-2026-12-27_2027-01-01.jpg",
-      "v": "a6cd6ab536"
+      "fichier": "img/programme-2027-01-03_2027-01-08.jpg",
+      "v": "99fa816de6"
     }
   ]
 }
