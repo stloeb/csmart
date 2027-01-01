@@ -3,25 +3,25 @@
   "ecusson": "LA",
   "station": "LES ARCS",
   "soustitre": "Arc 1950 · Paradiski · Bulletin du domaine",
-  "maj": "2026-12-31T21:25:00",
-  "collecte": "2026-12-31T20:25:59.355Z",
+  "maj": "2027-01-01T02:31:00",
+  "collecte": "2027-01-01T01:31:31.401Z",
   "source": "Lumiplan",
   "hero": [
     {
       "k": "Temp. sommet",
-      "v": "-7°",
+      "v": "-4°",
       "l": "GRAND COL · 3000 m",
       "c": ""
     },
     {
       "k": "Temp. station",
-      "v": "-2°",
+      "v": "-4°",
       "l": "ARC 2000 · 2000 m",
       "c": "n"
     },
     {
       "k": "Vent",
-      "v": "18 km/h",
+      "v": "11 km/h",
       "l": "Secteur O",
       "c": "w"
     },
@@ -92,15 +92,15 @@
     {
       "lieu": "GRAND COL",
       "alt": 3000,
-      "ciel": "Couvert",
-      "matin": -9,
-      "aprem": -7,
-      "vent": 18,
+      "ciel": "Ciel variable, faibles chutes de neige",
+      "matin": -6,
+      "aprem": -4,
+      "vent": 11,
       "dir": "O",
       "hauteur": null,
       "qualite": "DURE",
       "neige24": 230,
-      "limite": 800,
+      "limite": 550,
       "chute": 61,
       "chuteDate": "22/12/2026",
       "avalanche": 3,
@@ -109,15 +109,15 @@
     {
       "lieu": "ARC 2000",
       "alt": 2000,
-      "ciel": "Couvert",
-      "matin": -2,
-      "aprem": -2,
-      "vent": 18,
+      "ciel": "Ciel variable, faibles chutes de neige",
+      "matin": -6,
+      "aprem": -4,
+      "vent": 11,
       "dir": "O",
       "hauteur": null,
       "qualite": "DURE",
       "neige24": 107,
-      "limite": 800,
+      "limite": 550,
       "chute": 14,
       "chuteDate": "31/12/2026",
       "avalanche": 3,
@@ -126,15 +126,15 @@
     {
       "lieu": "ARC 1800",
       "alt": 1800,
-      "ciel": "Couvert",
-      "matin": -1,
-      "aprem": -1,
-      "vent": 9,
-      "dir": "SO",
+      "ciel": "Ciel variable, faibles chutes de neige",
+      "matin": -6,
+      "aprem": -2,
+      "vent": 7,
+      "dir": "O",
       "hauteur": null,
       "qualite": "DURE",
       "neige24": 49,
-      "limite": 800,
+      "limite": 550,
       "chute": 15,
       "chuteDate": "31/12/2026",
       "avalanche": 3,
@@ -143,15 +143,15 @@
     {
       "lieu": "ARC 1600",
       "alt": 1600,
-      "ciel": "Couvert",
-      "matin": 1,
-      "aprem": 1,
+      "ciel": "Ciel variable, faibles chutes de neige",
+      "matin": -1,
+      "aprem": 0,
       "vent": 4,
       "dir": "N",
       "hauteur": null,
       "qualite": "DURE",
       "neige24": 48,
-      "limite": 800,
+      "limite": 550,
       "chute": 15,
       "chuteDate": "31/12/2026",
       "avalanche": 3,
@@ -160,15 +160,15 @@
     {
       "lieu": "BOURG ST MAURICE",
       "alt": 800,
-      "ciel": "Couvert, pluies faibles",
-      "matin": 2,
+      "ciel": "Ciel variable, faibles chutes de neige",
+      "matin": -1,
       "aprem": 0,
       "vent": 4,
       "dir": "N",
       "hauteur": null,
       "qualite": "",
       "neige24": 0,
-      "limite": 800,
+      "limite": 550,
       "chute": 5,
       "chuteDate": "14/03/2026",
       "avalanche": null,
@@ -192,7 +192,7 @@
               "ty": "FUNI",
               "c": "",
               "nm": "FUNICULAIRE",
-              "hr": "07:30–21:00",
+              "hr": "07:30–23:15",
               "e": "P"
             },
             {
@@ -418,7 +418,7 @@
       "sections": [
         {
           "titre": "Remontées Mécaniques",
-          "ouv": 1,
+          "ouv": 0,
           "tot": 10,
           "items": [
             {
@@ -426,7 +426,7 @@
               "c": "",
               "nm": "DAHU",
               "hr": "08:30–00:30",
-              "e": "O",
+              "e": "P",
               "no": "Fermeture exceptionnelle à 00h30."
             },
             {
@@ -448,7 +448,7 @@
               "ty": "TC",
               "c": "",
               "nm": "VILLARDS",
-              "hr": "09:00–20:30",
+              "hr": "09:00–19:30",
               "e": "P",
               "no": "Ski de nuit sur la piste des Minis"
             },
@@ -515,7 +515,7 @@
               "ty": "",
               "c": "v",
               "nm": "Piste des Minis",
-              "hr": "09:00–21:00",
+              "hr": "09:00–20:00",
               "e": "P"
             },
             {
@@ -668,7 +668,7 @@
       "sections": [
         {
           "titre": "Remontées Mécaniques",
-          "ouv": 1,
+          "ouv": 0,
           "tot": 18,
           "items": [
             {
@@ -802,7 +802,7 @@
               "c": "",
               "nm": "CABRIOLET",
               "hr": "08:30–23:30",
-              "e": "O",
+              "e": "P",
               "no": "Fermeture de 21h00 à 21h30"
             },
             {
@@ -1136,7 +1136,7 @@
               "ty": "",
               "c": "",
               "nm": "LUGE 1800",
-              "hr": "10:30–21:00",
+              "hr": "10:30–20:00",
               "e": "P"
             },
             {
